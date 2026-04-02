@@ -66,10 +66,19 @@ export type Project = {
 }
 const initialProjects: Project[] = [
   {
+    image: "/images/projects/edawg/famindo/1.png",
+    title: "Famindo",
+    tech: ["React", "CSS", "Typescript"],
+    description: "A static landing page for a afar company",
+    url: "https://pt-fast-famindo-alfa-spektrum-tekno.vercel.app/",
+    githubUrl: "https://github.com/edo6661/PT-FAST-Famindo-Alfa-Spektrum-Teknologi",
+    urlImagesDrive: "https://pt-fast-famindo-alfa-spektrum-tekno.vercel.app/",
+  },
+  {
     image: "/images/projects/edawg/twinly/1.jpeg",
     title: "Twinly",
     tech: ["React", "CSS", "Typescript"],
-    description: "",
+    description: "A static landing page for a tech company",
     url: "https://twinly-tech-lp.vercel.app/",
     githubUrl: "https://github.com/edo6661/Twinly-Tech-LP",
     urlImagesDrive: "https://twinly-tech-lp.vercel.app/",
