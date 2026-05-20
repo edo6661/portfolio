@@ -3,6 +3,7 @@ import Image from 'next/image';
 import React, { useEffect, useState } from 'react'
 import { aboutItems, AboutItems, AllItems, hobbiesItemsValues, imagesItem, personalInfoItemsValues, professionalInfoItemsValues, } from '@/constants/about';
 import { AnimatePresence, motion } from 'framer-motion';
+
 const yVariants = {
   initial: { opacity: 0, y: -50 },
   animate: { opacity: 1, y: 0 },
@@ -12,6 +13,7 @@ const yVariants = {
 const yTransition = {
   duration: 0.5
 }
+
 const About = () => {
   const [activeItem, setActiveItem] = useState<AboutItems>("professional-info")
   const [activeItemValue, setActiveItemValue] = useState<AllItems>("experience")
@@ -291,79 +293,101 @@ export const IconFolderText = ({ icon, folder, text, altFolder, altIcon, isActiv
     </span>
   </div>
 )
+
 const getCodeLines = (activeItemValue: AllItems) => {
   switch (activeItemValue) {
     case 'experience': {
       return [
         { line: 1, prefix: '/**', code: '' },
-        { line: 2, prefix: '*', code: 'PT WARNA MAKMUR ABADI (Flutter Developer) - Jan 2025 to Mar 2025' },
-        { line: 3, prefix: '*', code: '- Developed a Flutter project integrating Google Maps (Geo Locator & Google Maps) and Payment Gateway.' },
-        { line: 4, prefix: '*', code: '' },
-        { line: 5, prefix: '*', code: 'Bakrie Center Foundation & Bangkit (Mobile App Project) - Oct 2024 to Dec 2024' },
-        { line: 6, prefix: '*', code: '- Awarded Best Team in Bangkit Company Track Capstone Project.' },
-        { line: 7, prefix: '*', code: '- Developed a mobile application using Jetpack Compose, Kotlin, Dagger Hilt, Room, Clean Architecture, MVVM, and Retrofit.' },
-        { line: 8, prefix: '*', code: '' },
-        { line: 9, prefix: '*', code: 'SoarX (Internship Junior Fullstack) - Dec 2023 to Mar 2024' },
-        { line: 10, prefix: '*', code: '- Reproduced projects using Next.js 14, React, TypeScript, TailwindCSS, and Framer Motion.' },
-        { line: 11, prefix: '*', code: '- Developed responsive designs for desktop and mobile platforms.' },
-        { line: 12, prefix: '*', code: '- Integrated Google Console (Google Analytics) & Vercel Analytics.' },
-        { line: 13, prefix: '*', code: '- Implemented SSR and used serverless databases (CockroachDB, MySQL).' },
-        { line: 14, prefix: '*', code: '' },
-        { line: 15, prefix: '*', code: 'Telkom Akses (Warehouse Staff) - Feb 2021 to May 2022' },
-        { line: 16, prefix: '*', code: '- Managed warehouse receipts and maintained inventory accuracy.' },
-        { line: 17, prefix: '*/', code: '' },
+        { line: 2, prefix: '*', code: 'Sari Asih Group (Fullstack Developer) - Feb 2026 to Present' },
+        { line: 3, prefix: '*', code: '- Engineered scalable system (Flutter & Node.js) with Clean Architecture, AWS Rekognition & Google ML Kit.' },
+        { line: 4, prefix: '*', code: '- Implemented TDD (Unit, Integration, E2E) using Vitest and Supertest.' },
+        { line: 5, prefix: '*', code: '- Architected automated CI/CD via GitHub Actions and Docker deployments.' },
+        { line: 6, prefix: '*', code: '- Provisioned VPS (Nginx, Netdata, Cloudflare, Rclone).' },
+        { line: 7, prefix: '*', code: '' },
+        { line: 8, prefix: '*', code: 'PT Asoka Indonesia (Fullstack Developer) - Jul 2025 to Feb 2026' },
+        { line: 9, prefix: '*', code: '- Built Meta WhatsApp Business bot handling 500+ daily interactions.' },
+        { line: 10, prefix: '*', code: '- Engineered Shopee Open Platform integration for real-time stock sync.' },
+        { line: 11, prefix: '*', code: '- Managed Debian VPS, hardened security, optimized Redis/MySQL.' },
+        { line: 12, prefix: '*', code: '- Built WebSocket-based Live Chat system bridging web & Meta WA API.' },
+        { line: 13, prefix: '*', code: '' },
+        { line: 14, prefix: '*', code: 'PT Fujiyama (Fullstack Developer) - Dec 2024 to May 2025' },
+        { line: 15, prefix: '*', code: '- Built Laravel & Livewire web apps deployed via Railway & Cloudflare.' },
+        { line: 16, prefix: '*', code: '- Managed efficient asset storage using Cloudflare R2.' },
+        { line: 17, prefix: '*', code: '' },
+        { line: 18, prefix: '*', code: 'Bakrie Center Foundation (Leader Mobile Developer) - Sep 2024 to Dec 2024' },
+        { line: 19, prefix: '*', code: '- Led mobile dev team using Agile Scrum (sprint planning, retros).' },
+        { line: 20, prefix: '*', code: '- Developed Kotlin app with Jetpack Compose, Dagger Hilt, Room, Retrofit.' },
+        { line: 21, prefix: '*', code: '' },
+        { line: 22, prefix: '*', code: 'SoarX (Internship Junior Fullstack) - Aug 2023 to Feb 2024' },
+        { line: 23, prefix: '*', code: '- Rebuilt legacy projects using Next.js 14 and TailwindCSS.' },
+        { line: 24, prefix: '*', code: '- Improved SEO, integrated analytics, implemented SSR.' },
+        { line: 25, prefix: '*', code: '' },
+        { line: 26, prefix: '*', code: 'PROJECTS:' },
+        { line: 27, prefix: '*', code: 'PT Warna Makmur Abadi (Mobile Developer) - Feb 2025 to Feb 2026' },
+        { line: 28, prefix: '*', code: '- Engineered Flutter-based app with Midtrans Payment Gateway.' },
+        { line: 29, prefix: '*', code: '' },
+        { line: 30, prefix: '*', code: 'PT Reoncy Indo Abadi (Web Developer) - Dec 2024 to Feb 2025' },
+        { line: 31, prefix: '*', code: '- Implemented SEO, configured Cloudflare, Vercel Analytics, DNS.' },
+        { line: 32, prefix: '*/', code: '' },
       ];
     }
     case 'hard-skills': {
       return [
         { line: 1, prefix: '/**', code: '' },
-        { line: 2, prefix: '*', code: 'Hard Skills:' },
-        { line: 3, prefix: '*', code: 'Technology: React, React Native, Next.js 14, Vue, Express, TypeScript, Redux, Kotlin, Jetpack Compose.' },
-        { line: 4, prefix: '*', code: 'Database: MongoDB, Mongoose, PostgreSQL, MySQL, Prisma, GraphQL, Apollo Client, Convex, Firebase.' },
-        { line: 5, prefix: '*', code: 'Front-End: Responsive web & mobile app development.' },
-        { line: 6, prefix: '*/', code: '' },
+        { line: 2, prefix: '*', code: 'Hard Skills & Tools:' },
+        { line: 3, prefix: '*', code: 'Front-End: React, Vue, TailwindCSS' },
+        { line: 4, prefix: '*', code: 'Fullstack: Next.js, Nuxt, Laravel' },
+        { line: 5, prefix: '*', code: 'Mobile: Kotlin, Jetpack Compose, Flutter, React Native' },
+        { line: 6, prefix: '*', code: 'Backend & DB: Node.js/Express, PostgreSQL, MySQL, MongoDB, GraphQL' },
+        { line: 7, prefix: '*', code: 'DevOps & Architecture: Docker, CI/CD (GitHub Actions), Clean Architecture, TDD' },
+        { line: 8, prefix: '*', code: 'Tools: Git, GitHub, Figma, Railway, Vercel, Cloudflare' },
+        { line: 9, prefix: '*', code: '' },
+        { line: 10, prefix: '*', code: 'Certifications:' },
+        { line: 11, prefix: '*', code: 'Alibaba Cloud Certification (Oct 2025)' },
+        { line: 12, prefix: '*', code: 'Dicoding: Frontend, Intermediate Android, ML for Android, Jetpack Compose' },
+        { line: 13, prefix: '*/', code: '' },
       ];
     }
     case 'soft-skills': {
       return [
         { line: 1, prefix: '/**', code: '' },
         { line: 2, prefix: '*', code: 'Soft Skills:' },
-        { line: 3, prefix: '*', code: 'Collaboration, Communication, Time Management, Problem-Solving.' },
-        { line: 4, prefix: '*/', code: '' },
+        { line: 3, prefix: '*', code: 'Agile Scrum Leadership, Team Management, Problem-Solving,' },
+        { line: 4, prefix: '*', code: 'Effective Communication, Time Management, Adaptability.' },
+        { line: 5, prefix: '*/', code: '' },
       ];
     }
     case 'bio': {
       return [
         { line: 1, prefix: '/**', code: '' },
-        { line: 3, prefix: '*', code: 'Software Engineering student with expertise in React, React Native, Next.js, Vue, Kotlin, Flutter, Jetpack Compose.' },
-        { line: 4, prefix: '*', code: 'Strong in communication, teamwork, management, and problem-solving.' },
-        { line: 5, prefix: '*', code: 'Committed to continuous learning and contributing to company growth.' },
-        { line: 6, prefix: '*/', code: '' },
-      ];
-    }
-    case 'interests': {
-      return [
-        { line: 1, prefix: '/**', code: '' },
-        { line: 2, prefix: '*', code: 'Interests:' },
-        { line: 3, prefix: '*', code: 'Anime, Films, Music, Woman' },
-        { line: 4, prefix: '*/', code: '' },
+        { line: 2, prefix: '*', code: 'SUMMARY:' },
+        { line: 3, prefix: '*', code: 'Full Stack & Mobile Developer specializing in scalable apps & business workflows.' },
+        { line: 4, prefix: '*', code: 'Proficient in Next.js, Laravel, Flutter, Node.js, and DevOps (Docker, CI/CD).' },
+        { line: 5, prefix: '*', code: 'Experienced in Clean Architecture, TDD, and leading Agile Scrum teams.' },
+        { line: 6, prefix: '*', code: 'Committed to delivering secure, high-performance software solutions.' },
+        { line: 7, prefix: '*/', code: '' },
       ];
     }
     case 'education': {
       return [
         { line: 1, prefix: '/**', code: '' },
         { line: 2, prefix: '*', code: 'Education:' },
-        { line: 3, prefix: '*', code: 'Global Institute Technology And Business (2022 - 2025, Expected)' },
-        { line: 4, prefix: '*', code: 'Undergraduate in Software Engineering, GPA: 3.80/4.00.' },
-        { line: 5, prefix: '*/', code: '' },
+        { line: 3, prefix: '*', code: 'Global Institute Technology And Business (2022 - 2026)' },
+        { line: 4, prefix: '*', code: 'Undergraduate in Software Engineering, GPA: 3.81/4.00' },
+        { line: 5, prefix: '*', code: '' },
+        { line: 6, prefix: '*', code: 'Achievements:' },
+        { line: 7, prefix: '*', code: 'Best Team Award - Bangkit Capstone Project (Google x GoTo x Traveloka)' },
+        { line: 8, prefix: '*/', code: '' },
       ];
     }
     case 'films': {
       return [
         { line: 1, prefix: '/**', code: '' },
-        { line: 2, prefix: '*', code: 'Films:' },
-        { line: 3, prefix: '*', code: 'https://www.anime-planet.com/users/Edooo/anime/watched' },
-        { line: 4, prefix: '*/', code: '' },
+        { line: 2, prefix: '*', code: 'Films & Anime:' },
+        { line: 3, prefix: '*', code: 'Jujutsu Kaisen' },
+        { line: 4, prefix: '*', code: 'https://www.anime-planet.com/users/Edooo/anime/watched' },
+        { line: 5, prefix: '*/', code: '' },
       ];
     }
     case 'games': {
@@ -388,8 +412,18 @@ const getCodeLines = (activeItemValue: AllItems) => {
     case 'hobbies': {
       return [
         { line: 1, prefix: '/**', code: '' },
-        { line: 2, prefix: '*', code: 'Hobbies:' },
-        { line: 3, prefix: '*', code: 'Anime, Film, Music' },
+        { line: 2, prefix: '*', code: 'Hobbies & Interests:' },
+        { line: 3, prefix: '*', code: 'Brewing Cold Brew Lattes (French Press)' },
+        { line: 4, prefix: '*', code: 'Gym & Fitness (Body Recomposition)' },
+        { line: 5, prefix: '*', code: 'Anime, Films, Music' },
+        { line: 6, prefix: '*/', code: '' },
+      ];
+    }
+    case 'interests': {
+      return [
+        { line: 1, prefix: '/**', code: '' },
+        { line: 2, prefix: '*', code: 'Interests:' },
+        { line: 3, prefix: '*', code: 'Technology, Fitness, Specialty Coffee, Anime' },
         { line: 4, prefix: '*/', code: '' },
       ];
     }
@@ -397,16 +431,19 @@ const getCodeLines = (activeItemValue: AllItems) => {
       return [
         { line: 1, prefix: '/**', code: '' },
         { line: 2, prefix: '*', code: 'Personal Info:' },
-        { line: 3, prefix: '*', code: '-' },
-        { line: 4, prefix: '*/', code: '' },
+        { line: 3, prefix: '*', code: 'Name: Muhammad Ridho (Edo)' },
+        { line: 4, prefix: '*', code: 'Location: Tangerang, Banten' },
+        { line: 5, prefix: '*', code: 'Email: muhammadridho5654@gmail.com' },
+        { line: 6, prefix: '*/', code: '' },
       ];
     }
     case 'professional-info': {
       return [
         { line: 1, prefix: '/**', code: '' },
         { line: 2, prefix: '*', code: 'Professional Info:' },
-        { line: 3, prefix: '*', code: '-' },
-        { line: 4, prefix: '*/', code: '' },
+        { line: 3, prefix: '*', code: 'Role: Software Engineer / Fullstack Developer' },
+        { line: 4, prefix: '*', code: 'Current: Head of IT & Fullstack Developer @ Sari Asih Group' },
+        { line: 5, prefix: '*/', code: '' },
       ];
     }
     default: {
