@@ -66,10 +66,19 @@ export type Project = {
 }
 const initialProjects: Project[] = [
   {
+    image: "/images/projects/edawg/lfk/1.png",
+    title: "Lithium Fire Killer",
+    tech: ["React", "CSS", "Typescript"],
+    description: "Payment Gateway Integration for Lithium Fire Killer",
+    url: "https://www.lithiumfirekiller.com/lfk-x-arkiv",
+    githubUrl: "https://github.com/edo6661/Lithium-Fire-Killer-Feature",
+    urlImagesDrive: "https://www.lithiumfirekiller.com/lfk-x-arkiv",
+  },
+  {
     image: "/images/projects/edawg/famindo/1.png",
     title: "Famindo",
     tech: ["React", "CSS", "Typescript"],
-    description: "",
+    description: "Landing Page for Famindo",
     url: "https://pt-fast-famindo-alfa-spektrum-tekno.vercel.app/",
     githubUrl: "https://github.com/edo6661/PT-FAST-Famindo-Alfa-Spektrum-Teknologi",
     urlImagesDrive: "https://pt-fast-famindo-alfa-spektrum-tekno.vercel.app/",
@@ -78,26 +87,16 @@ const initialProjects: Project[] = [
     image: "/images/projects/edawg/xr/1.png",
     title: "XR",
     tech: ["React", "CSS", "Typescript"],
-    description: "",
+    description: "Landing Page for XR",
     url: "https://xr-ruddy.vercel.app/",
     githubUrl: "https://github.com/edo6661/XR",
     urlImagesDrive: "https://xr-ruddy.vercel.app/",
-  },
-
-  {
-    image: "/images/projects/edawg/lfk/1.png",
-    title: "Lithium Fire Killer",
-    tech: ["React", "CSS", "Typescript"],
-    description: "",
-    url: "https://lithium-fire-killer-feature.vercel.app/",
-    githubUrl: "https://github.com/edo6661/Lithium-Fire-Killer-Feature",
-    urlImagesDrive: "https://lithium-fire-killer-feature.vercel.app/",
   },
   {
     image: "/images/projects/edawg/twinly/1.jpeg",
     title: "Twinly",
     tech: ["React", "CSS", "Typescript"],
-    description: "",
+    description: "Landing Page for Twinly",
     url: "https://twinly-tech-lp.vercel.app/",
     githubUrl: "https://github.com/edo6661/Twinly-Tech-LP",
     urlImagesDrive: "https://twinly-tech-lp.vercel.app/",
@@ -106,7 +105,7 @@ const initialProjects: Project[] = [
     image: "/images/projects/edawg/chat/1.jpg",
     title: "Consultant Landing Page",
     tech: ["CSS"],
-    description: "",
+    description: "Landing Page for Chat Consultant",
     url: "https://chat-app-vanilla.vercel.app/",
     githubUrl: "https://github.com/edo6661/chat-app-vanilla",
     urlImagesDrive: "https://drive.google.com/drive/folders/1jHC4WpqMK-uXcAdyEgAQ-haWY0V5olZ7",
@@ -251,19 +250,6 @@ const initialProjects: Project[] = [
     githubUrl: "https://github.com/edo6661/alquran-vue-1",
     urlImagesDrive: "https://drive.google.com/drive/folders/14xFlclXRQC2g8j4zJl4WK-EisOaAIa4-/",
   },
-  {
-    image: "/images/projects/fts.png",
-    title: "Fujiyama",
-    tech: ["Laravel", "CSS"],
-    description: "Server and client for a technology solution company",
-    url: "https://fts.biz.id/",
-    githubUrl: "https://github.com/edo6661/Fujiyama_Technology_Solution",
-    urlImagesDrive: "https://drive.google.com/drive/u/1/folders/1jbBeq_kwEqzWPmnev2nwB5YkRHeCI1dj",
-  },
-
-
-
-
 ];
 
 const initialTechs: Tech[] = ["React", "Vue", "Flutter", "Kotlin", "Typescript", "NextJS", "CSS", "Laravel"]
