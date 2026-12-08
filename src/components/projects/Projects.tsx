@@ -1,10 +1,10 @@
 "use client"
 import Image from 'next/image'
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import GithubCorner from './GithubCorner'
 
-export type Tech = "React" | "Vue" | "Flutter" | "Kotlin" | "Typescript" | "NextJS" | "CSS" | "Laravel"
-const techs: Tech[] = ["React", "Vue", "Flutter", "Kotlin", "Typescript", "NextJS", "CSS", "Laravel"]
+export type Tech = "React" | "Vue" | "Flutter" | "Kotlin" | "Typescript" | "NextJS" | "CSS" | "Laravel" | "Go" | "Python"
+const techs: Tech[] = ["React", "Vue", "Flutter", "Kotlin", "Typescript", "NextJS", "CSS", "Laravel", "Go", "Python"]
 export type ProjectTech = {
   image: string
   title: string
@@ -52,6 +52,16 @@ const projectTech: Record<Tech, ProjectTech> = {
     image: "icons/techs/laravel.svg",
     imageFilled: "icons/techs/filled/laravel.svg",
     title: "Laravel"
+  },
+  Go: {
+    image: "icons/techs/go.svg",
+    imageFilled: "/icons/techs/filled/go.png",
+    title: "Go"
+  },
+  Python: {
+    image: "icons/techs/python.svg",
+    imageFilled: "/icons/techs/filled/python.png",
+    title: "Python"
   }
 }
 
@@ -60,11 +70,29 @@ export type Project = {
   title: string
   tech: Tech[]
   description: string
+  highlights?: string[]
   url?: string
   githubUrl: string,
   urlImagesDrive?: string
 }
 const initialProjects: Project[] = [
+  {
+    image: "/images/projects/nakama/1.png",
+    title: "Nakama HRIS",
+    tech: ["Go", "Python", "React", "Typescript", "CSS"],
+    description: "Multi-tenant Indonesian HRIS covering recruitment, attendance, payroll, plus separate AI services for HR workflows.",
+    highlights: [
+      "Recruitment lifecycle: manpower request → public careers / CV apply → Kanban hiring → offering letter → employee onboarding",
+      "Master data & RBAC: company / branch / dept / position with role-based access (incl. payroll restrictions)",
+      "Attendance: face recognition + GPS geofence, auto ALPHA cron, leave ledger, and correction requests",
+      "Payroll: PPh 21 TER (PP 58/2023), BPJS caps, formula snapshot, payslip PDF, and quarterly KPIs",
+      "HR analytics & report exports for workforce, attendance, and payroll",
+      "AI for HR (LangChain / LangGraph / LLM via Go gateway): CV auto-fill, document RAG, and guarded chatbot",
+    ],
+    url: "https://nakama.globalindo.tech",
+    githubUrl: "https://nakama.globalindo.tech",
+    urlImagesDrive: "https://nakama.globalindo.tech",
+  },
   {
     image: "/images/projects/edawg/lfk/1.png",
     title: "Lithium Fire Killer",
@@ -252,7 +280,7 @@ const initialProjects: Project[] = [
   },
 ];
 
-const initialTechs: Tech[] = ["React", "Vue", "Flutter", "Kotlin", "Typescript", "NextJS", "CSS", "Laravel"]
+const initialTechs: Tech[] = ["React", "Vue", "Flutter", "Kotlin", "Typescript", "NextJS", "CSS", "Laravel", "Go", "Python"]
 
 
 const Projects = () => {
@@ -398,12 +426,29 @@ export const TechCheckbox = (
 
 
 }
+const DESC_PREVIEW_LENGTH = 100
+
 const RightSection = (
   { filteredProjects }: {
     filteredProjects: Project[]
   }
 ) => {
   const isNotEmpty = filteredProjects.length > 0;
+  const [modalProject, setModalProject] = useState<Project | null>(null)
+
+  useEffect(() => {
+    if (!modalProject) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setModalProject(null)
+    }
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [modalProject])
+
   return (
     <div className='flex flex-col flex-1 min-h-full '>
       {/* <div className='md:flex hidden gap-2 items-center border-b border-line'>
@@ -413,10 +458,15 @@ const RightSection = (
       </div> */}
 
       {isNotEmpty && (
-        <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6`}
+        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6 auto-rows-fr'
         >
-          {filteredProjects.map((project, i) =>
-            <div key={i} className='border-line bg-primary-light border rounded-md relative flex flex-col'>
+          {filteredProjects.map((project, i) => {
+            const hasDetails =
+              Boolean(project.highlights?.length) ||
+              project.description.length > DESC_PREVIEW_LENGTH
+
+            return (
+            <div key={i} className='border-line bg-primary-light border rounded-md relative flex flex-col w-full h-full'>
               <GithubCorner
                 url={project.githubUrl}
               />
@@ -444,18 +494,30 @@ const RightSection = (
                   className='object-cover w-full max-h-[200px] min-h-[200px]'
                   alt={project.title}
                   priority={i < 3}
+                  unoptimized={project.image.endsWith('.svg')}
                 />
               </a>
               <div className='flex flex-col gap-4 py-6 px-4 flex-1'>
                 <div className="flex flex-col gap-2 font-medium text-lg">
-                  <span>
+                  <span className='line-clamp-1'>
                     {project.title}
                   </span>
-                  <span className='font-thin'>
-                    {project.description}
-                  </span>
+                  <div className='min-h-[5.25rem]'>
+                    <p className='font-thin text-base leading-relaxed line-clamp-3'>
+                      {project.description}
+                    </p>
+                    {hasDetails && (
+                      <button
+                        type="button"
+                        onClick={() => setModalProject(project)}
+                        className='mt-1 text-sm text-secondary-white underline underline-offset-2 hover:opacity-80 transition-opacity'
+                      >
+                        show more
+                      </button>
+                    )}
+                  </div>
                 </div>
-                <div className="flex-1 flex items-end justify-end">
+                <div className="mt-auto flex items-end justify-end">
                   <a target='_blank' href={project.url}
                     className='button block'
                   >
@@ -467,7 +529,8 @@ const RightSection = (
 
 
             </div>
-          )}
+            )
+          })}
         </div>
 
       )}
@@ -479,6 +542,103 @@ const RightSection = (
           <span className='text-secondary'>
             No projects found
           </span>
+        </div>
+      )}
+
+      {modalProject && (
+        <div
+          className='fixed inset-0 z-50 flex items-center justify-center p-4'
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-desc-title"
+        >
+          <button
+            type="button"
+            aria-label="Close description"
+            className='absolute inset-0 bg-black/60'
+            onClick={() => setModalProject(null)}
+          />
+          <div className='relative z-10 w-full max-w-2xl max-h-[85vh] flex flex-col border border-line bg-primary-light rounded-md shadow-xl overflow-hidden'>
+            <div className='relative shrink-0'>
+              <Image
+                src={modalProject.image}
+                width={800}
+                height={400}
+                className='object-cover w-full h-[200px]'
+                alt={modalProject.title}
+                unoptimized={modalProject.image.endsWith('.svg')}
+              />
+              <button
+                type="button"
+                onClick={() => setModalProject(null)}
+                className='absolute top-3 right-3 size-8 rounded-sm bg-primary-dark/80 border border-line text-secondary hover:text-secondary-white transition-colors leading-none'
+                aria-label="Close"
+              >
+                ×
+              </button>
+            </div>
+
+            <div className='p-6 flex flex-col gap-4 overflow-y-auto min-h-0 bg-primary-light'>
+              <div className='flex flex-col gap-3'>
+                <h2 id="project-desc-title" className='text-secondary-white font-medium text-xl'>
+                  {modalProject.title}
+                </h2>
+                <div className='flex flex-wrap gap-2'>
+                  {modalProject.tech.map((tech) => (
+                    <div
+                      key={tech}
+                      className='flex items-center gap-2 border border-line rounded-sm px-2 py-1'
+                    >
+                      <Image
+                        src={projectTech[tech].imageFilled}
+                        width={20}
+                        height={20}
+                        alt={projectTech[tech].title}
+                      />
+                      <span className='text-sm text-secondary'>{projectTech[tech].title}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <p className='font-thin text-base leading-relaxed text-secondary'>
+                {modalProject.description}
+              </p>
+
+              {modalProject.highlights && modalProject.highlights.length > 0 && (
+                <ul className='space-y-2 text-secondary text-sm leading-relaxed list-disc pl-5'>
+                  {modalProject.highlights.map((item) => (
+                    <li key={item} className='font-thin marker:text-secondary-white/50'>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <div className='flex flex-wrap items-center justify-end gap-3 pt-2'>
+                {modalProject.githubUrl && (
+                  <a
+                    target='_blank'
+                    rel='noreferrer'
+                    href={modalProject.githubUrl}
+                    className='text-sm text-secondary underline underline-offset-2 hover:text-secondary-white transition-colors'
+                  >
+                    github
+                  </a>
+                )}
+                {modalProject.url && (
+                  <a
+                    target='_blank'
+                    rel='noreferrer'
+                    href={modalProject.url}
+                    className='button block'
+                  >
+                    view-project
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </div>
