@@ -1,13 +1,13 @@
 {
-  "name": "Portfolio Aq",
-  "short_name": "Aq",
-  "description": "Aq",
-  "start_url": "https://portfolio-aq-two.vercel.app/",
+  "name": "Edawg",
+  "short_name": "Edawg",
+  "description": "Edawg portfolio",
+  "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#010C15",
   "theme_color": "#010C15",
-  "scope": "https://portfolio-aq-two.vercel.app/",
+  "scope": "/",
   "icons": [
     {
       "src": "icons/icon48.png",
