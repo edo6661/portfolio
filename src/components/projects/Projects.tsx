@@ -89,9 +89,9 @@ const initialProjects: Project[] = [
       "Analytics & performance: workforce, attendance, and payroll reports/exports, plus quarterly team KPIs",
       "AI for HR (Python / FastAPI, LangChain / LangGraph via Go gateway): CV auto-fill, document RAG, and an RBAC-aware guarded HR chatbot",
     ],
-    url: "https://nakama.globalindo.tech",
-    githubUrl: "https://nakama.globalindo.tech",
-    urlImagesDrive: "https://nakama.globalindo.tech",
+    url: "https://hris.edawg.my.id",
+    githubUrl: "https://github.com/edo6661/nakama",
+    urlImagesDrive: "https://hris.edawg.my.id",
   },
   {
     image: "/images/projects/edawg/lfk/1.png",
