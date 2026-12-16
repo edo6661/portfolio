@@ -94,6 +94,22 @@ const initialProjects: Project[] = [
     urlImagesDrive: "https://hris.edawg.my.id",
   },
   {
+    image: "/images/projects/lokakavling/1.png",
+    title: "LokaKavling",
+    tech: ["React", "Typescript", "CSS"],
+    description: "End-to-end Indonesian property developer ERP covering kavling inventory, sales, SPK construction, tax, and dedicated Agent, Bank, and Customer portals.",
+    highlights: [
+      "Kavling & sales: cluster site plan, unit booking, and cash / installment / KPR payment schemes",
+      "SPK & construction: mandor and pengawas workflows, termin disbursement, kasbon, and worker payroll",
+      "Finance & tax: payment approval, PPh Final, PPN, agent commissions, notary fees, and KPR bank disbursement",
+      "Multi-portal RBAC: 9 roles across internal ERP, agent portal, bank view, and customer self-service",
+      "Documents & demo: SPR/PDF with QR verification, bilingual ID/EN UI, and 1-click role switcher",
+    ],
+    url: "https://kavling.edawg.my.id/",
+    githubUrl: "https://github.com/edo6661/lokakavling",
+    urlImagesDrive: "https://kavling.edawg.my.id/",
+  },
+  {
     image: "/images/projects/edawg/lfk/1.png",
     title: "Lithium Fire Killer",
     tech: ["React", "CSS", "Typescript"],
