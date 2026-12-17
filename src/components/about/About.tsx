@@ -5,14 +5,19 @@ import { aboutItems, AboutItems, AllItems, hobbiesItemsValues, imagesItem, perso
 import { AnimatePresence, motion } from 'framer-motion';
 
 const yVariants = {
-  initial: { opacity: 0, y: -50 },
+  initial: { opacity: 0, y: -8 },
   animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: 50 },
-  transition: { duration: 0.5 },
-}
+  exit: { opacity: 0, y: 8 },
+};
 const yTransition = {
-  duration: 0.5
-}
+  duration: 0.2,
+};
+
+const SECTION_LABELS: Record<AboutItems, string> = {
+  'professional-info': 'Professional info',
+  'personal-info': 'Personal info',
+  hobbies: 'Hobbies',
+};
 
 const About = () => {
   const [activeItem, setActiveItem] = useState<AboutItems>("professional-info")
@@ -33,7 +38,8 @@ const About = () => {
   }, [activeItem])
 
   return (
-    <div className='text-secondary flex md:flex-row flex-col md:flex-1 min-h-[620px] items-stretch'>
+    <div className='text-secondary flex md:flex-row flex-col flex-1 md:min-h-[620px] items-stretch'>
+      <h1 className="sr-only">About Muhammad Ridho</h1>
       <FirstSectionAbout
         activeItem={activeItem}
         setActiveItem={setActiveItem}
@@ -60,66 +66,41 @@ export const ThirdSectionAbout = (
 ) => {
   const codeLines = getCodeLines(activeItemValue);
   return (
-    <div className='border-line border-r flex flex-col flex-1 min-h-full'>
-      <AnimatePresence mode="wait"
-        initial={false}
-      >
+    <div className='flex flex-col flex-1 min-w-0 min-h-full'>
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div
-          key={activeItemValue}
+          key={`tab-${activeItemValue}`}
           variants={yVariants}
           initial='initial'
           animate='animate'
           exit='exit'
           transition={yTransition}
           className='border-b border-line md:block hidden'>
-          <div className='text-secondary px-4 py-2 gap-4'>
-            <span>
-              {activeItemValue}
-            </span>
-
+          <div className='text-[#9bb3cb] px-4 py-2 text-sm flex items-center gap-2'>
+            <span>{activeItemValue}</span>
           </div>
         </motion.div>
       </AnimatePresence>
-      <AnimatePresence mode="wait"
-        initial={false}
-      >
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div
-          key={activeItemValue}
+          key={`code-${activeItemValue}`}
           variants={yVariants}
           initial='initial'
           animate='animate'
           exit='exit'
           transition={yTransition}
-          className='flex flex-col gap-2 pl-2 pr-8 py-2 relative flex-1 h-full'>
-          <ScrollBarCode />
-          <div
-
-          >
-            {codeLines.map((item, index) => (
-              <LineOfCode
-                key={index}
-                line={item.line}
-                prefix={item.prefix}
-                code={item.code}
-              />
-            ))}
-          </div>
-
-
+          className='flex flex-col gap-1 px-4 sm:px-6 py-4 flex-1 overflow-y-auto'>
+          {codeLines.map((item, index) => (
+            <LineOfCode
+              key={index}
+              line={item.line}
+              prefix={item.prefix}
+              code={item.code}
+            />
+          ))}
         </motion.div>
       </AnimatePresence>
-
     </div>
-  )
-}
-
-
-export const ScrollBarCode = () => {
-  return (
-    <>
-      <div className='right-7 top-0 bg-line absolute z-10 w-[1px] h-full' />
-      <div className='right-1 top-1 absolute z-10 w-5 h-2 bg-[#607B96]' />
-    </>
   )
 }
 
@@ -133,12 +114,21 @@ export const LineOfCode = ({
   code?: string
 }) => {
   return (
-    <div className='flex gap-4'>
-      <span>{line}</span>
-      <span>{prefix}</span>
-      {code && code.startsWith("https") ? <a href={code} target='_blank' className='border-b border-secondary-white hover:text-secondary-white transition-colors duration-150'>
-        {code}
-      </a> : <span>{code}</span>}
+    <div className='flex items-start gap-3 sm:gap-4 text-xs sm:text-sm leading-6'>
+      <span className='w-6 text-right select-none shrink-0 text-secondary tabular-nums'>{line}</span>
+      <span className='select-none shrink-0 text-secondary'>{prefix}</span>
+      {code && code.startsWith("https") ? (
+        <a
+          href={code}
+          target='_blank'
+          rel='noreferrer'
+          className='text-accent-pink border-b border-accent-pink/50 hover:text-secondary-white hover:border-secondary-white break-all transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange rounded-sm'
+        >
+          {code}
+        </a>
+      ) : (
+        <span className='text-[#8ba6c1] break-words min-w-0'>{code}</span>
+      )}
     </div>
   )
 }
@@ -152,30 +142,41 @@ export const FirstSectionAbout = (
   const handleClick = (item: AboutItems) => {
     setActiveItem(item)
   }
-  return <div
-
-    className="px-6 py-4 border-line md:border-r border-b md:w-fit w-full shrink-0 flex md:flex-col justify-around md:justify-start items-center space-x-4 md:space-y-4 md:space-x-0"
-  >
-    {aboutItems.map((item) => (
-      <motion.button
-        key={item}
-        onClick={() => handleClick(item)}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.95 }}
-        className={`flex items-center gap-2 ${activeItem === item ? 'opacity-100' : 'opacity-50'} 
-        transition-opacity duration-300 ease-in-out hover:opacity-100
-      `}
-      >
-        <Image
-          src={imagesItem[item]}
-          alt={item}
-          width={24}
-          height={24}
-        />
-      </motion.button>
-    ))}
-  </div>
-
+  return (
+    <div
+      role="toolbar"
+      aria-label="About categories"
+      className="px-4 sm:px-5 py-3 md:py-4 border-line md:border-r border-b md:border-b-0 md:w-fit w-full shrink-0 flex md:flex-col justify-around md:justify-start items-center gap-4"
+    >
+      {aboutItems.map((item) => {
+        const isActive = activeItem === item;
+        const label = SECTION_LABELS[item];
+        return (
+          <motion.button
+            key={item}
+            type="button"
+            aria-label={label}
+            title={label}
+            aria-pressed={isActive}
+            onClick={() => handleClick(item)}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.95 }}
+            className={`flex items-center justify-center p-1.5 rounded-sm transition-opacity duration-200 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange ${
+              isActive ? 'opacity-100' : 'opacity-50'
+            }`}
+          >
+            <Image
+              src={imagesItem[item]}
+              alt=""
+              aria-hidden="true"
+              width={24}
+              height={24}
+            />
+          </motion.button>
+        );
+      })}
+    </div>
+  )
 }
 
 export const SecondSectionAbout = (
@@ -189,106 +190,97 @@ export const SecondSectionAbout = (
     activeItem === 'personal-info' ? personalInfoItemsValues :
       hobbiesItemsValues
 
-
-  return <div
-
-    className='border-line border-r w-full md:w-fit md:flex md:flex-col shrink-0 md:min-w-[200px] md:justify-start'
-  >
-    <AnimatePresence mode="wait"
-      initial={false}
-
-
-    >
-      <motion.div
-        key={activeItem}
-        variants={yVariants}
-        initial='initial'
-        animate='animate'
-        exit='exit'
-        transition={yTransition}
-        className=' border-line text-secondary-white px-4 py-2 flex items-center gap-2 border-b '>
-        <Image
-          src="icons/arrow.svg"
-          alt="Arrow"
-          width={12}
-          height={12}
-          style={{
-            width: 12,
-            height: 12,
-          }}
-        />
-        <span>
-          {activeItem}
-        </span>
-      </motion.div>
-    </AnimatePresence>
-    <AnimatePresence mode='wait'
-      initial={false}
-    >
-      <motion.div
-        key={activeItem}
-        initial={{ opacity: 0, y: -50 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: 50 }}
-        transition={{ duration: 0.5 }}
-        className='px-4 py-2 space-y-2 md:border-b border-line border-b'>
-        {items.map((item, i) => (
-          <motion.button
-
-            key={item}
-            onClick={() => setActiveItemValue(item)}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className={`flex items-center gap-2`}
-          >
-            <IconFolderText
-              icon='icons/diple.svg'
-              altIcon={`Diple ${i + 1}`}
-              folder={`icons/folder${i + 1}.svg`}
-              altFolder={`Folder ${i + 1}`}
-              text={item}
-              isActive={activeItemValue === item}
-            />
-          </motion.button>
-        ))}
-      </motion.div>
-    </AnimatePresence>
-  </div>
-
-
+  return (
+    <div className='border-line md:border-r w-full md:w-fit md:flex md:flex-col shrink-0 md:min-w-[220px] md:justify-start'>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={`header-${activeItem}`}
+          variants={yVariants}
+          initial='initial'
+          animate='animate'
+          exit='exit'
+          transition={yTransition}
+          className='border-line text-secondary-white px-4 py-2 text-sm flex items-center gap-2 border-b'>
+          <Image
+            src="icons/arrow.svg"
+            alt=""
+            aria-hidden="true"
+            width={12}
+            height={12}
+            style={{
+              width: 12,
+              height: 12,
+            }}
+          />
+          <span>{activeItem}</span>
+        </motion.div>
+      </AnimatePresence>
+      <AnimatePresence mode='wait' initial={false}>
+        <motion.div
+          key={`list-${activeItem}`}
+          variants={yVariants}
+          initial='initial'
+          animate='animate'
+          exit='exit'
+          transition={yTransition}
+          className='px-4 py-3 space-y-2 border-b border-line'>
+          {items.map((item, i) => {
+            const isActive = activeItemValue === item;
+            return (
+              <motion.button
+                key={item}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setActiveItemValue(item)}
+                whileHover={{ x: 2 }}
+                whileTap={{ scale: 0.98 }}
+                className='w-full text-left flex items-center gap-2 rounded-sm px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange'
+              >
+                <IconFolderText
+                  icon='icons/diple.svg'
+                  folder={`icons/folder${i + 1}.svg`}
+                  text={item}
+                  isActive={isActive}
+                />
+              </motion.button>
+            );
+          })}
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  )
 }
 
-export const IconFolderText = ({ icon, folder, text, altFolder, altIcon, isActive = false }: {
+export const IconFolderText = ({ icon, folder, text, isActive = false }: {
   icon: string,
   folder: string,
-  altIcon: string,
-  altFolder: string,
   text: string,
   isActive?: boolean
 }) => (
-  <div className="flex items-center gap-2">
+  <div className="flex items-center gap-2 text-sm">
     <Image
       src={icon}
-      alt={altIcon}
+      alt=""
+      aria-hidden="true"
       width={12}
       height={12}
       style={{
         width: 12,
         height: 12,
         rotate: isActive ? '90deg' : '0deg',
-        transition: 'rotate 0.5s ease'
+        transition: 'rotate 0.25s ease'
       }}
     />
     <Image
       src={folder}
-      alt={altFolder}
+      alt=""
+      aria-hidden="true"
       width={16}
       height={16}
     />
-    <span className={`${isActive ? 'text-secondary-white' : 'text-secondary'} 
-      transition-color duration-300 ease-in-out hover:text-secondary-white
-      
-    `}>
+    <span className={`transition-colors duration-200 ease-in-out hover:text-secondary-white ${
+      isActive ? 'text-secondary-white' : 'text-[#8ba6c1]'
+    }`}>
       {text}
     </span>
   </div>
