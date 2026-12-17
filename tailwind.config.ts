@@ -73,7 +73,8 @@ export default {
         },
       },
       fontFamily: {
-        "fira-code": ["var(--font-fira-code)", "sans-serif"],
+        "fira-code": ["var(--font-fira-code)", "monospace"],
+        mono: ["var(--font-fira-code)", "monospace"],
       },
       borderRadius: {
         lg: "var(--radius)",

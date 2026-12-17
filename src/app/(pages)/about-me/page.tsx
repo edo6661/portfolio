@@ -3,7 +3,8 @@ import { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'About Me',
-  description: 'About Me Page'
+  description:
+    'Explore Muhammad Ridho’s software engineering background, technical skills, education, and personal interests in an interactive IDE file explorer.',
 }
 
 
