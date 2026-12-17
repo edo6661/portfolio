@@ -4,8 +4,8 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { Smartphone, Star, WifiOff } from 'lucide-react'
 import GithubCorner from './GithubCorner'
 
-export type Tech = "React" | "Vue" | "Flutter" | "Kotlin" | "Typescript" | "NextJS" | "CSS" | "Laravel" | "Go" | "Python" | "Java" | "SpringBoot"
-const techs: Tech[] = ["React", "Vue", "Flutter", "Kotlin", "Typescript", "NextJS", "CSS", "Laravel", "Go", "Python", "Java", "SpringBoot"]
+export type Tech = "React" | "Vue" | "Flutter" | "Kotlin" | "Typescript" | "NextJS" | "CSS" | "Laravel" | "Go" | "Python" | "Java" | "SpringBoot" | "Express"
+const techs: Tech[] = ["React", "Vue", "Flutter", "Kotlin", "Typescript", "NextJS", "CSS", "Laravel", "Go", "Python", "Java", "SpringBoot", "Express"]
 export type ProjectTech = {
   image: string
   title: string
@@ -73,6 +73,11 @@ const projectTech: Record<Tech, ProjectTech> = {
     image: "icons/techs/springboot.svg",
     imageFilled: "/icons/techs/filled/springboot.png",
     title: "Spring Boot"
+  },
+  Express: {
+    image: "icons/techs/express.svg",
+    imageFilled: "/icons/techs/filled/express.svg",
+    title: "Express"
   }
 }
 
@@ -137,7 +142,7 @@ const initialProjects: Project[] = [
     title: "LokaKavling",
     category: "Fullstack",
     featuredRank: 3,
-    tech: ["React", "Typescript", "CSS"],
+    tech: ["Express", "React", "Typescript", "CSS"],
     description: "End-to-end Indonesian property developer ERP covering kavling inventory, sales, SPK construction, tax, and dedicated Agent, Bank, and Customer portals.",
     highlights: [
       "Kavling & sales: cluster site plan, unit booking, and cash / installment / KPR payment schemes",
@@ -364,7 +369,7 @@ const initialProjects: Project[] = [
   },
 ];
 
-const initialTechs: Tech[] = ["React", "Vue", "Flutter", "Kotlin", "Typescript", "NextJS", "CSS", "Laravel", "Go", "Python", "Java", "SpringBoot"]
+const initialTechs: Tech[] = ["React", "Vue", "Flutter", "Kotlin", "Typescript", "NextJS", "CSS", "Laravel", "Go", "Python", "Java", "SpringBoot", "Express"]
 const categories: ("All" | ProjectCategory)[] = ["All", "Fullstack", "Frontend"]
 
 const Projects = () => {
