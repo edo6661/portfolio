@@ -2,7 +2,7 @@ import React from 'react';
 
 const GithubCorner = ({ url = '' }) => {
   return (
-    <div className='absolute right-0 top-0'>
+    <div className='absolute right-0 top-0 z-20'>
       <a
         href={url}
         className="github-corner"

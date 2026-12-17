@@ -1,10 +1,11 @@
 "use client"
 import Image from 'next/image'
 import React, { useEffect, useMemo, useState } from 'react'
+import { Smartphone, Star, WifiOff } from 'lucide-react'
 import GithubCorner from './GithubCorner'
 
-export type Tech = "React" | "Vue" | "Flutter" | "Kotlin" | "Typescript" | "NextJS" | "CSS" | "Laravel" | "Go" | "Python"
-const techs: Tech[] = ["React", "Vue", "Flutter", "Kotlin", "Typescript", "NextJS", "CSS", "Laravel", "Go", "Python"]
+export type Tech = "React" | "Vue" | "Flutter" | "Kotlin" | "Typescript" | "NextJS" | "CSS" | "Laravel" | "Go" | "Python" | "Java" | "SpringBoot"
+const techs: Tech[] = ["React", "Vue", "Flutter", "Kotlin", "Typescript", "NextJS", "CSS", "Laravel", "Go", "Python", "Java", "SpringBoot"]
 export type ProjectTech = {
   image: string
   title: string
@@ -62,23 +63,43 @@ const projectTech: Record<Tech, ProjectTech> = {
     image: "icons/techs/python.svg",
     imageFilled: "/icons/techs/filled/python.png",
     title: "Python"
+  },
+  Java: {
+    image: "icons/techs/java.svg",
+    imageFilled: "/icons/techs/filled/java.png",
+    title: "Java"
+  },
+  SpringBoot: {
+    image: "icons/techs/springboot.svg",
+    imageFilled: "/icons/techs/filled/springboot.png",
+    title: "Spring Boot"
   }
 }
+
+export type FeaturedRank = 1 | 2 | 3
+export type ProjectCategory = "Fullstack" | "Frontend"
+export type DemoStatus = "offline" | "mobile"
 
 export type Project = {
   image: string
   title: string
+  category: ProjectCategory
   tech: Tech[]
   description: string
   highlights?: string[]
+  featuredRank?: FeaturedRank
+  demoStatus?: DemoStatus
   url?: string
   githubUrl: string,
   urlImagesDrive?: string
 }
 const initialProjects: Project[] = [
+
   {
     image: "/images/projects/nakama/1.png",
     title: "Nakama HRIS",
+    category: "Fullstack",
+    featuredRank: 1,
     tech: ["Go", "Python", "React", "Typescript", "CSS"],
     description: "Multi-tenant Indonesian HRIS covering end-to-end recruitment, attendance, payroll, and performance, paired with a dedicated Python AI service routed through a Go API gateway.",
     highlights: [
@@ -94,8 +115,28 @@ const initialProjects: Project[] = [
     urlImagesDrive: "https://hris.edawg.my.id",
   },
   {
+    image: "/images/projects/kopinusa/1.png",
+    title: "KopiNusa POS",
+    category: "Fullstack",
+    featuredRank: 2,
+    tech: ["Java", "SpringBoot", "Vue", "Typescript", "Python", "CSS"],
+    description: "Multi-branch Indonesian F&B Point of Sale and AI Back-Office Copilot powered by a Java 25 / Spring Boot 4.2 core and a LangGraph read-only SQL analytics service.",
+    highlights: [
+      "POS counter & table map: modifier modal, SQL cross-sell, OPEN_BILL table management, Cash & simulated QRIS checkout, and 58mm/80mm thermal receipts",
+      "Financial integrity: whole-integer IDR math (Math.round per step), Dine-In 5% Service Charge, PB1 10%, and Supervisor PIN-gated discounts (>15%) & voids",
+      "Shift & inventory ledger: blind shift cash reconciliation blocking OPEN_BILL close, immutable stock mutation ledger, opname variance, and HMAC-SHA256 webhook logs",
+      "Owner analytics (Asia/Jakarta WIB): 30-day revenue, HPP/COGS, gross profit, anomaly signals, and Excel/PDF exports",
+      "AI Store Manager Copilot (Python / FastAPI + LangGraph + sqlglot): read-only SELECT-only SQL analytics with automatic branch_id scoping via Spring Boot gateway",
+    ],
+    url: "https://pos.edawg.my.id/",
+    githubUrl: "https://github.com/edo6661/fnb-pos",
+    urlImagesDrive: "https://pos.edawg.my.id/",
+  },
+  {
     image: "/images/projects/lokakavling/1.png",
     title: "LokaKavling",
+    category: "Fullstack",
+    featuredRank: 3,
     tech: ["React", "Typescript", "CSS"],
     description: "End-to-end Indonesian property developer ERP covering kavling inventory, sales, SPK construction, tax, and dedicated Agent, Bank, and Customer portals.",
     highlights: [
@@ -112,6 +153,7 @@ const initialProjects: Project[] = [
   {
     image: "/images/projects/edawg/lfk/1.png",
     title: "Lithium Fire Killer",
+    category: "Fullstack",
     tech: ["React", "CSS", "Typescript"],
     description: "Payment Gateway Integration for Lithium Fire Killer",
     url: "https://www.lithiumfirekiller.com/lfk-x-arkiv",
@@ -121,6 +163,7 @@ const initialProjects: Project[] = [
   {
     image: "/images/projects/edawg/famindo/1.png",
     title: "Famindo",
+    category: "Frontend",
     tech: ["React", "CSS", "Typescript"],
     description: "Landing Page for Famindo",
     url: "https://pt-fast-famindo-alfa-spektrum-tekno.vercel.app/",
@@ -130,6 +173,7 @@ const initialProjects: Project[] = [
   {
     image: "/images/projects/edawg/xr/1.png",
     title: "XR",
+    category: "Frontend",
     tech: ["React", "CSS", "Typescript"],
     description: "Landing Page for XR",
     url: "https://xr-ruddy.vercel.app/",
@@ -139,6 +183,7 @@ const initialProjects: Project[] = [
   {
     image: "/images/projects/edawg/twinly/1.jpeg",
     title: "Twinly",
+    category: "Frontend",
     tech: ["React", "CSS", "Typescript"],
     description: "Landing Page for Twinly",
     url: "https://twinly-tech-lp.vercel.app/",
@@ -148,6 +193,7 @@ const initialProjects: Project[] = [
   {
     image: "/images/projects/edawg/chat/1.jpg",
     title: "Consultant Landing Page",
+    category: "Frontend",
     tech: ["CSS"],
     description: "Landing Page for Chat Consultant",
     url: "https://chat-app-vanilla.vercel.app/",
@@ -159,6 +205,8 @@ const initialProjects: Project[] = [
   {
     image: "/images/projects/edawg/film-kotlin/1.png",
     title: "App TMDB Movies",
+    category: "Frontend",
+    demoStatus: "mobile",
     tech: ["Kotlin"],
     description: "A movie app using the TMDB API",
     url: "https://github.com/edo6661/Movies_Android",
@@ -168,6 +216,8 @@ const initialProjects: Project[] = [
   {
     image: "/images/projects/edawg/reoncy/1.png",
     title: "E-Commerce Palm Sugar",
+    category: "Frontend",
+    demoStatus: "mobile",
     tech: ["Flutter"],
     description: "Palm Sugar E-commerce",
     url: "https://github.com/edo6661/Palmers",
@@ -177,6 +227,8 @@ const initialProjects: Project[] = [
   {
     image: "/images/projects/drawing.png",
     title: "Drawing",
+    category: "Frontend",
+    demoStatus: "offline",
     tech: ["React", "CSS", "Typescript", "NextJS"],
     description: "A drawing app",
     url: "https://mugi-canva.vercel.app/",
@@ -186,6 +238,7 @@ const initialProjects: Project[] = [
   {
     image: "/images/projects/tasks.png",
     title: "Tasks",
+    category: "Frontend",
     tech: ["React", "CSS", "Typescript", "NextJS"],
     description: "A task management app",
     url: "https://task-assesment.vercel.app/",
@@ -195,6 +248,8 @@ const initialProjects: Project[] = [
   {
     image: "/images/projects/edawg/bcf/1.jpg",
     title: "Lead Indonesia",
+    category: "Frontend",
+    demoStatus: "mobile",
     tech: ["Kotlin"],
     description: "Bangkit Capstone Project, Bakrie Center Foundation",
     url: "https://github.com/edo6661/bcf",
@@ -204,6 +259,8 @@ const initialProjects: Project[] = [
   {
     image: "/images/projects/edawg/nike-clone/1.jpg",
     title: "Nike Clone",
+    category: "Frontend",
+    demoStatus: "offline",
     tech: ["React", "CSS", "Typescript", "NextJS"],
     description: "A static clone of the Nike website",
     url: "https://nike-clone-static.vercel.app/",
@@ -213,6 +270,7 @@ const initialProjects: Project[] = [
   {
     image: "/images/projects/edawg/anime/1.jpg",
     title: "Anime",
+    category: "Frontend",
     tech: ["React", "CSS", "Typescript"],
     description: "An anime app using the Jikan API",
     url: "https://animebyaku-v1.vercel.app/",
@@ -223,6 +281,7 @@ const initialProjects: Project[] = [
   {
     image: "/images/projects/kawan-gym.png",
     title: "Gym Landing Page",
+    category: "Frontend",
     tech: ["CSS"],
     description: "A static landing page for a gym",
     url: "https://kawan-gym.vercel.app/",
@@ -232,6 +291,7 @@ const initialProjects: Project[] = [
   {
     image: "/images/projects/elemes.png",
     title: "Cookie Page",
+    category: "Frontend",
     tech: ["CSS"],
     description: "A static landing page for a cookie",
     url: "https://elemes-assesment.vercel.app/",
@@ -241,6 +301,7 @@ const initialProjects: Project[] = [
   {
     image: "/images/projects/edawg/country/1.jpg",
     title: "Find Country",
+    category: "Frontend",
     tech: ["CSS", "NextJS", "React", "Typescript"],
     description: "A simple country app using the Rest Countries API",
     url: "https://country-ruby.vercel.app/",
@@ -251,6 +312,7 @@ const initialProjects: Project[] = [
   {
     image: "/images/projects/edawg/film-web/1.jpg",
     title: "Web TMDB Movies",
+    category: "Frontend",
     tech: ["CSS", "React", "Typescript"],
     description: "A movie web using the TMDB API",
     url: "https://moviebyaku-v1.vercel.app/",
@@ -260,6 +322,7 @@ const initialProjects: Project[] = [
   {
     image: "/images/projects/edawg/herbs/1.jpg",
     title: "Palm Sugar Landing Page",
+    category: "Frontend",
     tech: ["CSS"],
     description: "A static landing page for a palm Sugar",
     url: "https://reoncy.com",
@@ -269,6 +332,8 @@ const initialProjects: Project[] = [
   {
     image: "/images/projects/edawg/wma/1.jpg",
     title: "Paint Car",
+    category: "Fullstack",
+    demoStatus: "mobile",
     tech: ["Flutter"],
     description: "Paint Car is a mobile application for painting cars",
     url: "https://github.com/Rizz404/car_paint_client",
@@ -278,6 +343,8 @@ const initialProjects: Project[] = [
   {
     image: "/images/projects/edawg/e-surat/1.jpg",
     title: "E-Surat",
+    category: "Fullstack",
+    demoStatus: "offline",
     tech: ["CSS", "NextJS", "React", "Typescript"],
     description: "E-Surat is a web application for managing incoming,outgoing mail and printing letters",
     url: "https://surat-woad.vercel.app/",
@@ -288,6 +355,7 @@ const initialProjects: Project[] = [
   {
     image: "/images/projects/edawg/alquran/1.jpg",
     title: "Al-Quran",
+    category: "Frontend",
     tech: ["Vue", "CSS", "Typescript"],
     description: "A simple Al-Quran app using the Al-Quran API",
     url: "https://alquran-vue-1.vercel.app/",
@@ -296,11 +364,12 @@ const initialProjects: Project[] = [
   },
 ];
 
-const initialTechs: Tech[] = ["React", "Vue", "Flutter", "Kotlin", "Typescript", "NextJS", "CSS", "Laravel", "Go", "Python"]
-
+const initialTechs: Tech[] = ["React", "Vue", "Flutter", "Kotlin", "Typescript", "NextJS", "CSS", "Laravel", "Go", "Python", "Java", "SpringBoot"]
+const categories: ("All" | ProjectCategory)[] = ["All", "Fullstack", "Frontend"]
 
 const Projects = () => {
   const [selectedTech, setSelectedTech] = useState<Tech[]>(initialTechs)
+  const [selectedCategory, setSelectedCategory] = useState<"All" | ProjectCategory>("All")
   const [projects] = useState<Project[]>(initialProjects)
 
   const onChangeTech = (tech: Tech) => {
@@ -312,9 +381,11 @@ const Projects = () => {
   }
   const filteredProjects = useMemo(() => {
     return projects.filter((project) => {
-      return project.tech.some((tech) => selectedTech.includes(tech))
+      const matchesCategory = selectedCategory === "All" || project.category === selectedCategory
+      const matchesTech = project.tech.some((tech) => selectedTech.includes(tech))
+      return matchesCategory && matchesTech
     })
-  }, [projects, selectedTech])
+  }, [projects, selectedTech, selectedCategory])
   const allSelected = useMemo(() => selectedTech.length === techs.length, [selectedTech])
   const onAllSelected = () => {
     if (allSelected) {
@@ -332,6 +403,8 @@ const Projects = () => {
         onChangeTech={onChangeTech}
         allSelected={allSelected}
         onAllSelected={onAllSelected}
+        selectedCategory={selectedCategory}
+        onChangeCategory={setSelectedCategory}
       />
       <RightSection
         filteredProjects={filteredProjects}
@@ -343,18 +416,56 @@ const Projects = () => {
 
 const LeftSection = (
   { selectedTech, onChangeTech,
-    allSelected, onAllSelected
-
+    allSelected, onAllSelected,
+    selectedCategory, onChangeCategory
   }: {
     selectedTech: Tech[]
     onChangeTech: (tech: Tech) => void,
     allSelected: boolean,
-    onAllSelected: () => void
+    onAllSelected: () => void,
+    selectedCategory: "All" | ProjectCategory,
+    onChangeCategory: (category: "All" | ProjectCategory) => void
   }
 ) => {
   const isActive = (tech: Tech) => selectedTech.includes(tech)
   return (
     <div className='flex flex-col min-w-[200px] border-r border-line '>
+      <div className='flex gap-2 items-center px-4 py-2 border-b border-line w-full'>
+        <Image
+          src="icons/arrow.svg"
+          alt="Arrow"
+          width={12}
+          height={12}
+          style={{
+            width: 12,
+            height: 12,
+          }}
+        />
+        <span className='text-secondary-white'>
+          type
+        </span>
+      </div>
+      <div className='space-y-3 px-4 py-3 border-b border-line'>
+        {categories.map((category) => {
+          const active = selectedCategory === category
+          return (
+            <label
+              key={category}
+              htmlFor={`cat-${category}`}
+              className={`flex items-center gap-3 cursor-pointer text-sm ${active ? 'text-secondary-white' : 'text-secondary'}`}
+            >
+              <input
+                type='radio'
+                name='project-category'
+                id={`cat-${category}`}
+                checked={active}
+                onChange={() => onChangeCategory(category)}
+              />
+              <span>{category}</span>
+            </label>
+          )
+        })}
+      </div>
       <div className='flex gap-2 items-center px-4 py-2 border-b border-line w-full'>
         <Image
           src="icons/arrow.svg"
@@ -444,6 +555,136 @@ export const TechCheckbox = (
 }
 const DESC_PREVIEW_LENGTH = 100
 
+const FEATURED_STYLES: Record<
+  FeaturedRank,
+  {
+    label: string
+    stars: number
+    cardClass: string
+    topBarClass: string
+    badgeClass: string
+    starClass: string
+  }
+> = {
+  1: {
+    label: "#1 flagship",
+    stars: 3,
+    cardClass:
+      "border-accent-orange/80 ring-1 ring-accent-orange/30 bg-gradient-to-b from-accent-orange/[0.07] via-primary-light to-primary-light shadow-[0_0_28px_-6px_rgba(254,165,95,0.42)]",
+    topBarClass:
+      "h-[3px] bg-gradient-to-r from-accent-orange via-[#ffd584] to-accent-orange",
+    badgeClass:
+      "border-accent-orange/70 bg-[#011627]/90 text-accent-orange shadow-[0_0_12px_rgba(254,165,95,0.28)]",
+    starClass: "fill-accent-orange text-accent-orange",
+  },
+  2: {
+    label: "#2 featured",
+    stars: 2,
+    cardClass:
+      "border-accent-green/60 bg-gradient-to-b from-accent-green/[0.04] via-primary-light to-primary-light shadow-[0_0_20px_-8px_rgba(67,217,173,0.28)]",
+    topBarClass:
+      "h-[2px] bg-gradient-to-r from-accent-green/90 via-accent-green/50 to-accent-green/20",
+    badgeClass:
+      "border-accent-green/60 bg-[#011627]/90 text-accent-green",
+    starClass: "fill-accent-green text-accent-green",
+  },
+  3: {
+    label: "#3 featured",
+    stars: 1,
+    cardClass:
+      "border-accent-purple/45 shadow-[0_0_16px_-8px_rgba(201,139,223,0.2)]",
+    topBarClass:
+      "h-[2px] bg-gradient-to-r from-accent-purple/75 to-accent-purple/20",
+    badgeClass:
+      "border-accent-purple/50 bg-[#011627]/90 text-accent-purple",
+    starClass: "fill-accent-purple text-accent-purple",
+  },
+}
+
+const CategoryBadge = ({ category }: { category: ProjectCategory }) => {
+  const isFullstack = category === "Fullstack"
+  return (
+    <span
+      className={`inline-flex items-center rounded-sm border px-2 py-0.5 text-[11px] font-normal tracking-wide shrink-0 ${
+        isFullstack
+          ? "border-secondary-blue/50 bg-secondary-blue/15 text-[#9aa8ff]"
+          : "border-line bg-[#011627]/75 text-secondary-green"
+      }`}
+    >
+      {category.toLowerCase()}
+    </span>
+  )
+}
+
+const DEMO_STATUS_META: Record<
+  DemoStatus,
+  {
+    badgeLabel: string
+    footerNote: string
+    modalNote: string
+    badgeClass: string
+    noticeClass: string
+  }
+> = {
+  offline: {
+    badgeLabel: "prod offline",
+    footerNote: "live demo unavailable",
+    modalNote:
+      "Live deployment is unavailable — view source on GitHub or preview assets on Google Drive.",
+    badgeClass: "border-accent-pink/60 text-accent-pink",
+    noticeClass: "border-accent-pink/40 bg-accent-pink/10 text-accent-pink",
+  },
+  mobile: {
+    badgeLabel: "mobile app",
+    footerNote: "no web demo",
+    modalNote:
+      "Mobile application — view source on GitHub or screenshots on Google Drive.",
+    badgeClass: "border-secondary/60 text-secondary-white",
+    noticeClass: "border-line bg-[#011627]/60 text-secondary-white",
+  },
+}
+
+const DemoStatusBadge = ({
+  status,
+  className = "",
+}: {
+  status: DemoStatus
+  className?: string
+}) => {
+  const meta = DEMO_STATUS_META[status]
+  const Icon = status === "offline" ? WifiOff : Smartphone
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full border bg-[#011627]/90 px-2.5 py-0.5 text-[11px] font-medium tracking-wide backdrop-blur-sm ${meta.badgeClass} ${className}`}
+    >
+      <Icon className="size-3" aria-hidden="true" />
+      <span>{meta.badgeLabel}</span>
+    </span>
+  )
+}
+
+const FeaturedBadge = ({
+  rank,
+  className = "",
+}: {
+  rank: FeaturedRank
+  className?: string
+}) => {
+  const style = FEATURED_STYLES[rank]
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium tracking-wide backdrop-blur-sm ${style.badgeClass} ${className}`}
+    >
+      <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+        {Array.from({ length: style.stars }).map((_, idx) => (
+          <Star key={idx} className={`size-3 ${style.starClass}`} />
+        ))}
+      </span>
+      <span>{style.label}</span>
+    </span>
+  )
+}
+
 const RightSection = (
   { filteredProjects }: {
     filteredProjects: Project[]
@@ -480,71 +721,128 @@ const RightSection = (
             const hasDetails =
               Boolean(project.highlights?.length) ||
               project.description.length > DESC_PREVIEW_LENGTH
+            const featured = project.featuredRank
+              ? FEATURED_STYLES[project.featuredRank]
+              : null
 
             return (
-            <div key={i} className='border-line bg-primary-light border rounded-md relative flex flex-col w-full h-full'>
-              <GithubCorner
-                url={project.githubUrl}
-              />
-              <div className='absolute top-0 left-0 text-secondary-white px-2 py-1 space-y-4 rounded-tl-md rounded-br-md '
-                style={{
-                  backgroundColor: "rgba(255, 255, 255, 0.3)"
-                }}
+              <div
+                key={i}
+                className={`border rounded-md relative flex flex-col w-full h-full overflow-hidden transition-shadow ${featured
+                    ? featured.cardClass
+                    : 'border-line bg-primary-light'
+                  }`}
               >
-                {project.tech.map((tech, i) => (
-                  <Image
-                    key={i}
-                    src={projectTech[tech].imageFilled}
-                    width={24}
-                    height={24}
-                    alt={projectTech[tech].title}
-                    priority={i < 3}
+                {featured && (
+                  <div
+                    className={`absolute top-0 inset-x-0 z-10 pointer-events-none ${featured.topBarClass}`}
+                    aria-hidden="true"
                   />
-                ))}
-              </div>
-              <a target='_blank' href={project.urlImagesDrive}>
-                <Image
-                  src={project.image}
-                  width={200}
-                  height={200}
-                  className='object-cover w-full max-h-[200px] min-h-[200px]'
-                  alt={project.title}
-                  priority={i < 3}
-                  unoptimized={project.image.endsWith('.svg')}
+                )}
+                <GithubCorner
+                  url={project.githubUrl}
                 />
-              </a>
-              <div className='flex flex-col gap-4 py-6 px-4 flex-1'>
-                <div className="flex flex-col gap-2 font-medium text-lg">
-                  <span className='line-clamp-1'>
-                    {project.title}
-                  </span>
-                  <div className='min-h-[5.25rem]'>
-                    <p className='font-thin text-base leading-relaxed line-clamp-3'>
-                      {project.description}
-                    </p>
-                    {hasDetails && (
-                      <button
-                        type="button"
-                        onClick={() => setModalProject(project)}
-                        className='mt-1 text-sm text-secondary-white underline underline-offset-2 hover:opacity-80 transition-opacity'
+                <div className='absolute top-2.5 left-2.5 z-10 flex flex-wrap items-center gap-1.5 max-w-[calc(100%-84px)] rounded-md border border-[#1e2d3d]/80 bg-[#011627]/80 px-2 py-1.5 backdrop-blur-sm pointer-events-none'>
+                  {project.tech.map((tech, idx) => (
+                    <Image
+                      key={idx}
+                      src={projectTech[tech].imageFilled}
+                      width={20}
+                      height={20}
+                      className='size-5 object-contain'
+                      alt={projectTech[tech].title}
+                      priority={i < 3}
+                    />
+                  ))}
+                </div>
+                <div className='relative'>
+                  <a target='_blank' href={project.urlImagesDrive}>
+                    <Image
+                      src={project.image}
+                      width={200}
+                      height={200}
+                      className='object-cover w-full max-h-[200px] min-h-[200px]'
+                      alt={project.title}
+                      priority={i < 3}
+                      unoptimized={project.image.endsWith('.svg')}
+                    />
+                  </a>
+                  {project.featuredRank && (
+                    <div className='absolute bottom-2.5 left-2.5 z-10 pointer-events-none'>
+                      <FeaturedBadge rank={project.featuredRank} />
+                    </div>
+                  )}
+                  {project.demoStatus && (
+                    <div className='absolute bottom-2.5 right-2.5 z-10 pointer-events-none'>
+                      <DemoStatusBadge status={project.demoStatus} />
+                    </div>
+                  )}
+                </div>
+                <div className='flex flex-col gap-4 py-6 px-4 flex-1'>
+                  <div className="flex flex-col gap-2 font-medium text-lg">
+                    <div className='flex items-center justify-between gap-2'>
+                      <span className={`line-clamp-1 ${featured ? 'text-secondary-white' : ''}`}>
+                        {project.title}
+                      </span>
+                      <CategoryBadge category={project.category} />
+                    </div>
+                    <div className='min-h-[5.25rem]'>
+                      <p className='font-thin text-base leading-relaxed line-clamp-3'>
+                        {project.description}
+                      </p>
+                      {hasDetails && (
+                        <button
+                          type="button"
+                          onClick={() => setModalProject(project)}
+                          className='mt-1 text-sm text-secondary-white underline underline-offset-2 hover:opacity-80 transition-opacity'
+                        >
+                          show more
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  <div className={`mt-auto flex items-center gap-2 ${project.demoStatus ? 'justify-between' : 'justify-end'}`}>
+                    {project.demoStatus ? (
+                      <>
+                        <span className={`text-xs ${project.demoStatus === 'offline' ? 'text-accent-pink/90' : 'text-secondary'}`}>
+                          {DEMO_STATUS_META[project.demoStatus].footerNote}
+                        </span>
+                        <div className='flex items-center gap-2'>
+                          {project.urlImagesDrive && project.urlImagesDrive !== project.url && (
+                            <a
+                              target='_blank'
+                              rel='noreferrer'
+                              href={project.urlImagesDrive}
+                              className='button text-xs py-1.5 px-3'
+                            >
+                              drive
+                            </a>
+                          )}
+                          {project.githubUrl && (
+                            <a
+                              target='_blank'
+                              rel='noreferrer'
+                              href={project.githubUrl}
+                              className='button text-xs py-1.5 px-3'
+                            >
+                              github
+                            </a>
+                          )}
+                        </div>
+                      </>
+                    ) : (
+                      <a target='_blank' rel='noreferrer' href={project.url}
+                        className='button block'
                       >
-                        show more
-                      </button>
+                        view-project
+                      </a>
                     )}
                   </div>
+
                 </div>
-                <div className="mt-auto flex items-end justify-end">
-                  <a target='_blank' href={project.url}
-                    className='button block'
-                  >
-                    view-project
-                  </a>
-                </div>
+
 
               </div>
-
-
-            </div>
             )
           })}
         </div>
@@ -596,9 +894,18 @@ const RightSection = (
 
             <div className='p-6 flex flex-col gap-4 overflow-y-auto min-h-0 bg-primary-light'>
               <div className='flex flex-col gap-3'>
-                <h2 id="project-desc-title" className='text-secondary-white font-medium text-xl'>
-                  {modalProject.title}
-                </h2>
+                <div className='flex flex-wrap items-center gap-3'>
+                  <h2 id="project-desc-title" className='text-secondary-white font-medium text-xl'>
+                    {modalProject.title}
+                  </h2>
+                  <CategoryBadge category={modalProject.category} />
+                  {modalProject.featuredRank && (
+                    <FeaturedBadge rank={modalProject.featuredRank} />
+                  )}
+                  {modalProject.demoStatus && (
+                    <DemoStatusBadge status={modalProject.demoStatus} />
+                  )}
+                </div>
                 <div className='flex flex-wrap gap-2'>
                   {modalProject.tech.map((tech) => (
                     <div
@@ -631,26 +938,45 @@ const RightSection = (
                 </ul>
               )}
 
+              {modalProject.demoStatus && (
+                <div className={`rounded-sm border px-3 py-2 text-xs ${DEMO_STATUS_META[modalProject.demoStatus].noticeClass}`}>
+                  {DEMO_STATUS_META[modalProject.demoStatus].modalNote}
+                </div>
+              )}
+
               <div className='flex flex-wrap items-center justify-end gap-3 pt-2'>
                 {modalProject.githubUrl && (
                   <a
                     target='_blank'
                     rel='noreferrer'
                     href={modalProject.githubUrl}
-                    className='text-sm text-secondary underline underline-offset-2 hover:text-secondary-white transition-colors'
+                    className={modalProject.demoStatus ? 'button block' : 'text-sm text-secondary underline underline-offset-2 hover:text-secondary-white transition-colors'}
                   >
                     github
                   </a>
                 )}
-                {modalProject.url && (
-                  <a
-                    target='_blank'
-                    rel='noreferrer'
-                    href={modalProject.url}
-                    className='button block'
-                  >
-                    view-project
-                  </a>
+                {modalProject.demoStatus ? (
+                  modalProject.urlImagesDrive && modalProject.urlImagesDrive !== modalProject.url && (
+                    <a
+                      target='_blank'
+                      rel='noreferrer'
+                      href={modalProject.urlImagesDrive}
+                      className='button block'
+                    >
+                      drive
+                    </a>
+                  )
+                ) : (
+                  modalProject.url && (
+                    <a
+                      target='_blank'
+                      rel='noreferrer'
+                      href={modalProject.url}
+                      className='button block'
+                    >
+                      view-project
+                    </a>
+                  )
                 )}
               </div>
             </div>
