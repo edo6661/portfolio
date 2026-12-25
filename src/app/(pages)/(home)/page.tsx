@@ -63,6 +63,13 @@ const MainSection = () => {
           >
             _about-me
           </Link>
+          <a
+            href="/cv.pdf"
+            download="Muhammad-Ridho-CV.pdf"
+            className="border border-line text-[#9bb3cb] hover:text-secondary-white hover:border-secondary rounded-sm text-sm py-2 px-4 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange"
+          >
+            _download-cv
+          </a>
         </div>
       </div>
     </div>

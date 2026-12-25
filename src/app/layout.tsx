@@ -13,7 +13,7 @@ const firaCode = Fira_Code({
 
 const siteTitle = "Muhammad Ridho — Software Engineer";
 const siteDescription =
-  "Interactive IDE-themed developer portfolio of Muhammad Ridho. Explore fullstack, frontend, and mobile engineering projects, technical background, and contact channels.";
+  "Interactive IDE-themed portfolio of Muhammad Ridho, Full Stack & Mobile Developer. Explore fullstack, frontend, and mobile engineering projects, technical background, and contact channels.";
 
 export const metadata: Metadata = {
   title: {
@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     "Muhammad Ridho",
     "Software Engineer",
     "Fullstack Developer",
+    "Mobile Developer",
     "Frontend Developer",
     "Next.js",
     "React",

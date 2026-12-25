@@ -4,8 +4,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronDown, ImageOff, RotateCcw, SearchX, SlidersHorizontal, Smartphone, Star, WifiOff, X } from 'lucide-react'
 import GithubCorner from './GithubCorner'
 
-export type Tech = "React" | "Vue" | "Flutter" | "Kotlin" | "Typescript" | "NextJS" | "CSS" | "Laravel" | "Go" | "Python" | "Java" | "SpringBoot" | "Express"
-const techs: Tech[] = ["React", "Vue", "Flutter", "Kotlin", "Typescript", "NextJS", "CSS", "Laravel", "Go", "Python", "Java", "SpringBoot", "Express"]
+export type Tech = "React" | "Vue" | "Flutter" | "Kotlin" | "Typescript" | "NextJS" | "CSS" | "Laravel" | "Go" | "Python" | "Java" | "SpringBoot" | "Express" | "PostgreSQL" | "MySQL" | "Docker" | "RabbitMQ" | "Prometheus"
+const techs: Tech[] = ["React", "Vue", "Flutter", "Kotlin", "Typescript", "NextJS", "CSS", "Laravel", "Go", "Python", "Java", "SpringBoot", "Express", "PostgreSQL", "MySQL", "Docker", "RabbitMQ", "Prometheus"]
 export type ProjectTech = {
   image: string
   title: string
@@ -78,10 +78,35 @@ const projectTech: Record<Tech, ProjectTech> = {
     image: "icons/techs/express.svg",
     imageFilled: "/icons/techs/filled/express.svg",
     title: "Express"
+  },
+  PostgreSQL: {
+    image: "icons/techs/postgresql.svg",
+    imageFilled: "/icons/techs/filled/postgresql.svg",
+    title: "PostgreSQL"
+  },
+  MySQL: {
+    image: "icons/techs/mysql.svg",
+    imageFilled: "/icons/techs/filled/mysql.svg",
+    title: "MySQL"
+  },
+  Docker: {
+    image: "icons/techs/docker.svg",
+    imageFilled: "/icons/techs/filled/docker.svg",
+    title: "Docker"
+  },
+  RabbitMQ: {
+    image: "icons/techs/rabbitmq.svg",
+    imageFilled: "/icons/techs/filled/rabbitmq.svg",
+    title: "RabbitMQ"
+  },
+  Prometheus: {
+    image: "icons/techs/prometheus.svg",
+    imageFilled: "/icons/techs/filled/prometheus.svg",
+    title: "Prometheus"
   }
 }
 
-export type FeaturedRank = 1 | 2 | 3
+export type FeaturedRank = 1 | 2 | 3 | 4
 export type ProjectCategory = "Fullstack" | "Frontend"
 export type DemoStatus = "offline" | "mobile"
 
@@ -99,21 +124,18 @@ export type Project = {
   urlImagesDrive?: string
 }
 const initialProjects: Project[] = [
-
   {
     image: "/images/projects/nakama/1.png",
-    title: "Nakama HRIS",
+    title: "HRIS Nakama",
     category: "Fullstack",
     featuredRank: 1,
-    tech: ["Go", "Python", "React", "Typescript", "CSS"],
-    description: "Multi-tenant Indonesian HRIS covering end-to-end recruitment, attendance, payroll, and performance, paired with a dedicated Python AI service routed through a Go API gateway.",
+    tech: ["Go", "Python", "React", "Typescript", "CSS", "PostgreSQL", "Docker"],
+    description: "Multi-tenant HRIS covering PPh 21 TER & BPJS payroll, geofenced biometric attendance, leave/KPI workflows, recruitment onboarding, and AI HR services.",
     highlights: [
-      "Recruitment lifecycle: manpower request â†’ public careers portal & CV apply â†’ Kanban hiring pipeline â†’ offering letter PDF â†’ employee onboarding",
-      "Master data & RBAC: company, branch, department, and position management with strict tenant isolation and role-based access (including payroll restrictions)",
-      "Attendance & leave: face recognition + GPS geofencing, automated ALPHA cron (23:59 WIB), leave ledger, and attendance correction requests",
-      "Payroll & compliance: PPh 21 TER (PP 58/2023), BPJS caps, formula snapshot per period, and payslip PDF generation",
-      "Analytics & performance: workforce, attendance, and payroll reports/exports, plus quarterly team KPIs",
-      "AI for HR (Python / FastAPI, LangChain / LangGraph via Go gateway): CV auto-fill, document RAG, and an RBAC-aware guarded HR chatbot",
+      "Engineered a multi-tenant HRIS covering payroll (PPh 21 TER & BPJS), geofenced biometric attendance, leave/KPI workflows, and recruitment-to-employee onboarding.",
+      "Implemented on-device TensorFlow.js face embeddings with backend cosine similarity matching, plus SSE for real-time updates.",
+      "Applied Go Clean Architecture with PostgreSQL (pgvector) tenant isolation and Cloudflare R2 for secure document and media storage.",
+      "Integrated Python FastAPI AI services (LangChain, LangGraph, RAG, Gemini) for CV parsing, document Q&A, and HR assistance.",
     ],
     url: "https://hris.edawg.my.id",
     githubUrl: "https://github.com/edo6661/nakama",
@@ -121,17 +143,15 @@ const initialProjects: Project[] = [
   },
   {
     image: "/images/projects/kopinusa/1.png",
-    title: "KopiNusa POS",
+    title: "POS Kopi Nusa",
     category: "Fullstack",
     featuredRank: 2,
-    tech: ["Java", "SpringBoot", "Vue", "Typescript", "Python", "CSS"],
-    description: "Multi-branch Indonesian F&B Point of Sale and AI Back-Office Copilot powered by a Java 25 / Spring Boot 4.2 core and a LangGraph read-only SQL analytics service.",
+    tech: ["Java", "SpringBoot", "Vue", "Typescript", "Python", "CSS", "PostgreSQL", "Docker"],
+    description: "Multi-branch F&B POS with visual table map, menu modifiers, Cash & QRIS checkout, thermal receipt printing, and an AI Store Manager Copilot.",
     highlights: [
-      "POS counter & table map: modifier modal, SQL cross-sell, OPEN_BILL table management, Cash & simulated QRIS checkout, and 58mm/80mm thermal receipts",
-      "Financial integrity: whole-integer IDR math (Math.round per step), Dine-In 5% Service Charge, PB1 10%, and Supervisor PIN-gated discounts (>15%) & voids",
-      "Shift & inventory ledger: blind shift cash reconciliation blocking OPEN_BILL close, immutable stock mutation ledger, opname variance, and HMAC-SHA256 webhook logs",
-      "Owner analytics (Asia/Jakarta WIB): 30-day revenue, HPP/COGS, gross profit, anomaly signals, and Excel/PDF exports",
-      "AI Store Manager Copilot (Python / FastAPI + LangGraph + sqlglot): read-only SELECT-only SQL analytics with automatic branch_id scoping via Spring Boot gateway",
+      "Built a multi-branch F&B POS (Spring Boot 4, Vue 3.5, TypeScript, Pinia) with visual table map, menu modifiers, Cash & QRIS checkout, and thermal receipt printing.",
+      "Enforced financial integrity via Rupiah tax/service charge math, blind shift reconciliation, Supervisor PIN-gated voids, and immutable stock mutation ledgers.",
+      "Delivered an owner AI Store Manager Copilot (Python, FastAPI, LangGraph, LangChain, Gemini) with read-only SQL guardrails for safe analytics queries.",
     ],
     url: "https://pos.edawg.my.id/",
     githubUrl: "https://github.com/edo6661/fnb-pos",
@@ -139,51 +159,107 @@ const initialProjects: Project[] = [
   },
   {
     image: "/images/projects/lokakavling/1.png",
-    title: "LokaKavling",
+    title: "Property & Kavling Management Platform",
     category: "Fullstack",
     featuredRank: 3,
-    tech: ["Express", "React", "Typescript", "CSS"],
-    description: "End-to-end Indonesian property developer ERP covering kavling inventory, sales, SPK construction, tax, and dedicated Agent, Bank, and Customer portals.",
+    tech: ["Express", "React", "Typescript", "CSS", "MySQL", "Docker"],
+    description: "End-to-end property & kavling platform (LokaKavling) spanning unit inventory, sales pipelines, SPK construction payroll, tax compliance, and multi-portal RBAC.",
     highlights: [
-      "Kavling & sales: cluster site plan, unit booking, and cash / installment / KPR payment schemes",
-      "SPK & construction: mandor and pengawas workflows, termin disbursement, kasbon, and worker payroll",
-      "Finance & tax: payment approval, PPh Final, PPN, agent commissions, notary fees, and KPR bank disbursement",
-      "Multi-portal RBAC: 9 roles across internal ERP, agent portal, bank view, and customer self-service",
-      "Documents & demo: SPR/PDF with QR verification, bilingual ID/EN UI, and 1-click role switcher",
+      "Built an end-to-end property & kavling platform spanning unit inventory, sales pipelines, SPK construction/contractor payroll, and PPh Final & PPN compliance.",
+      "Designed multi-portal access (internal, agent, bank, customer) with dynamic RBAC and real-time Socket.IO notifications.",
+      "Automated document workflows including PDF generation, QR verification, and Excel exports for sales and construction operations.",
     ],
     url: "https://kavling.edawg.my.id/",
     githubUrl: "https://github.com/edo6661/lokakavling",
     urlImagesDrive: "https://kavling.edawg.my.id/",
   },
   {
+    image: "/images/projects/nusawms/1.png",
+    title: "NusaWMS",
+    category: "Fullstack",
+    featuredRank: 4,
+    tech: ["Go", "React", "Typescript", "CSS", "PostgreSQL", "RabbitMQ", "Prometheus", "Docker"],
+    description: "High-concurrency warehouse management system with a visual rack map, FEFO stock allocation, event-driven fulfillment, and an interactive Chaos Lab.",
+    highlights: [
+      "Built a warehouse management system (Go, PostgreSQL, React 19) with a visual rack map, inbound putaway, cycle counts, FEFO outbound orders, and an append-only stock ledger.",
+      "Prevented overselling and deadlocks under concurrent orders using ordered row locks, capacity guards, and optimistic locking, verified with k6 and race-enabled integration tests.",
+      "Implemented reliable messaging on RabbitMQ with a transactional outbox, idempotent inbox, publisher confirms, and dead-letter queue replay.",
+      "Added a circuit breaker, structured logs with trace IDs, and Prometheus metrics, plus a Chaos Lab for running concurrency and failure scenarios live.",
+    ],
+    url: "https://wms.edawg.my.id/",
+    githubUrl: "https://github.com/edo6661/nusawms",
+    urlImagesDrive: "https://wms.edawg.my.id/",
+  },
+  {
+    image: "/images/projects/edawg/xr/1.png",
+    title: "XR Summit",
+    category: "Frontend",
+    tech: ["React", "CSS", "Typescript"],
+    description: "Interactive event website built with React, Framer Motion, and Sanity Headless CMS for dynamic event content management.",
+    highlights: [
+      "Built a highly interactive event website utilizing React and Framer Motion.",
+      "Integrated Sanity as a Headless CMS to enable dynamic and seamless content management for event details.",
+    ],
+    url: "https://xr-ruddy.vercel.app/",
+    githubUrl: "https://github.com/edo6661/XR",
+    urlImagesDrive: "https://xr-ruddy.vercel.app/",
+  },
+  {
     image: "/images/projects/edawg/lfk/1.png",
     title: "Lithium Fire Killer",
     category: "Fullstack",
     tech: ["React", "CSS", "Typescript"],
-    description: "Payment Gateway Integration for Lithium Fire Killer",
+    description: "Modern interactive product website built with React and Framer Motion, integrated with YUKK Payment Gateway for online transactions.",
+    highlights: [
+      "Engineered a modern, interactive product website using React and Framer Motion for smooth UI animations.",
+      "Integrated a secure Payment Gateway (YUKK) system to facilitate online transactions seamlessly.",
+    ],
     url: "https://www.lithiumfirekiller.com/lfk-x-arkiv",
     githubUrl: "https://github.com/edo6661/Lithium-Fire-Killer-Feature",
     urlImagesDrive: "https://www.lithiumfirekiller.com/lfk-x-arkiv",
   },
   {
     image: "/images/projects/edawg/famindo/1.png",
-    title: "Famindo",
-    category: "Frontend",
+    title: "PT. Famindo Alfa Spektrum Teknologi",
+    category: "Fullstack",
     tech: ["React", "CSS", "Typescript"],
-    description: "Landing Page for Famindo",
+    description: "Responsive corporate website built with React and Framer Motion, integrated with Firebase backend services and a CMS platform.",
+    highlights: [
+      "Developed a responsive corporate website utilizing React and Framer Motion to highlight company services and portfolios.",
+      "Integrated Firebase for backend services and a CMS platform to streamline content updates and data management.",
+    ],
     url: "https://pt-fast-famindo-alfa-spektrum-tekno.vercel.app/",
     githubUrl: "https://github.com/edo6661/PT-FAST-Famindo-Alfa-Spektrum-Teknologi",
     urlImagesDrive: "https://pt-fast-famindo-alfa-spektrum-tekno.vercel.app/",
   },
   {
-    image: "/images/projects/edawg/xr/1.png",
-    title: "XR",
+    image: "/images/projects/edawg/wma/1.jpg",
+    title: "PT Warna Makmur Abadi",
+    category: "Fullstack",
+    demoStatus: "mobile",
+    tech: ["Flutter"],
+    description: "Flutter-based mobile application with Midtrans Payment Gateway integration, delivered according to MoU milestones.",
+    highlights: [
+      "Engineered a Flutter-based mobile application with Midtrans Payment Gateway integration.",
+      "Managed project deliverables according to the MoU, ensuring timely delivery of high-value features.",
+    ],
+    url: "https://github.com/Rizz404/car_paint_client",
+    githubUrl: "https://github.com/Rizz404/car_paint_server",
+    urlImagesDrive: "https://drive.google.com/drive/folders/1MhZjOzsiq0awdpb0zRQ2x6aw15qRHxvR",
+  },
+  {
+    image: "/images/projects/edawg/herbs/1.jpg",
+    title: "PT Reoncy Indo Abadi",
     category: "Frontend",
-    tech: ["React", "CSS", "Typescript"],
-    description: "Landing Page for XR",
-    url: "https://xr-ruddy.vercel.app/",
-    githubUrl: "https://github.com/edo6661/XR",
-    urlImagesDrive: "https://xr-ruddy.vercel.app/",
+    tech: ["CSS"],
+    description: "Corporate web presence with SEO optimization, Google/Cloudflare/Vercel Analytics, and Cloudflare DNS & CDN management.",
+    highlights: [
+      "Implemented SEO strategies and configured Google, Cloudflare, & Vercel Analytics to track user behavior and traffic growth.",
+      "Managed domain registration and DNS configuration via Cloudflare, ensuring security and fast content delivery (CDN).",
+    ],
+    url: "https://reoncy.com",
+    githubUrl: "https://github.com/edo6661/herbs",
+    urlImagesDrive: "https://drive.google.com/drive/folders/1uiczCe9zc5hmeKNXUvJmAkfi3eVQNfWL",
   },
   {
     image: "/images/projects/edawg/twinly/1.jpeg",
@@ -321,29 +397,8 @@ const initialProjects: Project[] = [
     tech: ["CSS", "React", "Typescript"],
     description: "A movie web using the TMDB API",
     url: "https://moviebyaku-v1.vercel.app/",
-    githubUrl: "https://github.com/edo6661/animebyaku-v1-verceled",
+    githubUrl: "https://github.com/edo6661/moviebyaku-v1-verceled",
     urlImagesDrive: "https://drive.google.com/drive/folders/1hxEVQIm-0tIiJCKRyTsKEclBYC18W3oN",
-  },
-  {
-    image: "/images/projects/edawg/herbs/1.jpg",
-    title: "Palm Sugar Landing Page",
-    category: "Frontend",
-    tech: ["CSS"],
-    description: "A static landing page for a palm Sugar",
-    url: "https://reoncy.com",
-    githubUrl: "https://github.com/edo6661/herbs",
-    urlImagesDrive: "https://drive.google.com/drive/folders/1uiczCe9zc5hmeKNXUvJmAkfi3eVQNfWL",
-  },
-  {
-    image: "/images/projects/edawg/wma/1.jpg",
-    title: "Paint Car",
-    category: "Fullstack",
-    demoStatus: "mobile",
-    tech: ["Flutter"],
-    description: "Paint Car is a mobile application for painting cars",
-    url: "https://github.com/Rizz404/car_paint_client",
-    githubUrl: "https://github.com/Rizz404/car_paint_server",
-    urlImagesDrive: "https://drive.google.com/drive/folders/1MhZjOzsiq0awdpb0zRQ2x6aw15qRHxvR",
   },
   {
     image: "/images/projects/edawg/e-surat/1.jpg",
@@ -376,6 +431,8 @@ const TECH_GROUPS: { label: string; items: Tech[] }[] = [
   { label: "frontend", items: ["React", "Vue", "Typescript", "NextJS", "CSS"] },
   { label: "backend", items: ["Go", "Python", "Java", "SpringBoot", "Express", "Laravel"] },
   { label: "mobile", items: ["Flutter", "Kotlin"] },
+  { label: "database", items: ["PostgreSQL", "MySQL"] },
+  { label: "infra", items: ["Docker", "RabbitMQ", "Prometheus"] },
 ]
 
 // Readable secondary text on dark panels (>= 4.5:1 on #011221), see DESIGN.md contrast notes.
@@ -651,6 +708,15 @@ const FEATURED_STYLES: Record<
     badgeClass: "border-accent-purple/50 bg-[#011627]/90 text-accent-purple",
     starClass: "fill-accent-purple text-accent-purple",
   },
+  4: {
+    label: "#4 featured",
+    stars: 1,
+    cardClass: "border-secondary-blue/60 bg-primary-light",
+    topBarClass:
+      "h-[2px] bg-gradient-to-r from-[#9aa8ff]/75 to-[#9aa8ff]/20",
+    badgeClass: "border-[#9aa8ff]/50 bg-[#011627]/90 text-[#9aa8ff]",
+    starClass: "fill-[#9aa8ff] text-[#9aa8ff]",
+  },
 }
 
 const CategoryBadge = ({ category }: { category: ProjectCategory }) => {
@@ -682,7 +748,7 @@ const DEMO_STATUS_META: Record<
     badgeLabel: "prod offline",
     footerNote: "live demo unavailable",
     modalNote:
-      "Live deployment is unavailable â€” view source on GitHub or preview assets on Google Drive.",
+      "Live deployment is unavailable — view source on GitHub or preview assets on Google Drive.",
     badgeClass: "border-accent-pink/60 text-accent-pink",
     noticeClass: "border-accent-pink/40 bg-accent-pink/10 text-accent-pink",
   },
@@ -690,7 +756,7 @@ const DEMO_STATUS_META: Record<
     badgeLabel: "mobile app",
     footerNote: "no web demo",
     modalNote:
-      "Mobile application â€” view source on GitHub or screenshots on Google Drive.",
+      "Mobile application — view source on GitHub or screenshots on Google Drive.",
     badgeClass: "border-[#8ba6c1]/60 text-secondary-white",
     noticeClass: "border-line bg-[#011627]/60 text-secondary-white",
   },
@@ -931,7 +997,7 @@ const RightSection = (
                           aria-haspopup="dialog"
                           className={`mt-1.5 rounded-sm text-sm text-secondary-white underline underline-offset-2 hover:opacity-80 transition-opacity ${FOCUS_RING}`}
                         >
-                          {highlightCount > 0 ? `show more Â· ${highlightCount} highlights` : 'show more'}
+                          {highlightCount > 0 ? `show more · ${highlightCount} highlights` : 'show more'}
                         </button>
                       )}
                     </div>
