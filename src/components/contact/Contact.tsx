@@ -202,7 +202,7 @@ const CodePreview = ({ fields }: { fields: Fields }) => {
       <div className='border-b border-line px-4 py-2 text-sm'>message.ts</div>
       <pre className='p-4 text-sm leading-relaxed whitespace-pre-wrap break-words'>
         <code>
-          <span className='text-[#4d5bce]'>const</span>{' '}
+          <span className='text-gradient-blue'>const</span>{' '}
           <span className='text-[#43d9ad]'>message</span> = {'{'}
           {'\n'}
           {entries.map((key) => (

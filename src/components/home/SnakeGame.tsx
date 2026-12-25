@@ -8,6 +8,16 @@ interface Position {
   y: number;
 }
 
+type Direction = 'up' | 'down' | 'left' | 'right';
+
+const OPPOSITE: Record<Direction, Direction> = {
+  up: 'down',
+  down: 'up',
+  left: 'right',
+  right: 'left',
+};
+const MAX_QUEUED_TURNS = 2;
+
 const GRID_COLS = 24;
 const GRID_ROWS = 40;
 const CELL_SIZE = 10;
@@ -51,7 +61,9 @@ const SnakeGame = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const snakeRef = useRef<Position[]>(INITIAL_SNAKE.map(p => ({ ...p })));
   const foodRef = useRef<Position>({ ...INITIAL_FOOD });
-  const directionRef = useRef<'up' | 'down' | 'left' | 'right'>('up');
+  const directionRef = useRef<Direction>('up');
+  // Turns wait here and run one per tick, so two quick turns can't reverse the snake into itself.
+  const turnQueueRef = useRef<Direction[]>([]);
   const gameIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const drawCanvas = useCallback(() => {
@@ -120,6 +132,7 @@ const SnakeGame = () => {
   const moveSnake = useCallback(() => {
     const newSnake = [...snakeRef.current];
     const head = { ...newSnake[0] };
+    directionRef.current = turnQueueRef.current.shift() ?? directionRef.current;
 
     switch (directionRef.current) {
       case 'up':
@@ -210,22 +223,21 @@ const SnakeGame = () => {
     snakeRef.current = INITIAL_SNAKE.map(p => ({ ...p }));
     foodRef.current = { ...INITIAL_FOOD };
     directionRef.current = 'up';
+    turnQueueRef.current = [];
     drawCanvas();
     setAnnouncement('Game reset.');
   }, [drawCanvas, stopLoop]);
 
-  const goUp = useCallback(() => {
-    if (directionRef.current !== 'down') directionRef.current = 'up';
+  const queueTurn = useCallback((next: Direction) => {
+    const queue = turnQueueRef.current;
+    const last = queue[queue.length - 1] ?? directionRef.current;
+    if (next === last || next === OPPOSITE[last] || queue.length >= MAX_QUEUED_TURNS) return;
+    queue.push(next);
   }, []);
-  const goDown = useCallback(() => {
-    if (directionRef.current !== 'up') directionRef.current = 'down';
-  }, []);
-  const goLeft = useCallback(() => {
-    if (directionRef.current !== 'right') directionRef.current = 'left';
-  }, []);
-  const goRight = useCallback(() => {
-    if (directionRef.current !== 'left') directionRef.current = 'right';
-  }, []);
+  const goUp = useCallback(() => queueTurn('up'), [queueTurn]);
+  const goDown = useCallback(() => queueTurn('down'), [queueTurn]);
+  const goLeft = useCallback(() => queueTurn('left'), [queueTurn]);
+  const goRight = useCallback(() => queueTurn('right'), [queueTurn]);
 
   useEffect(() => {
     const handleKeydown = (e: KeyboardEvent) => {
@@ -419,7 +431,7 @@ const SnakeGame = () => {
 
           <div className="px-1 space-y-2">
             <div className="flex items-center justify-between text-xs text-[#9bb3cb]">
-              <span>{"// food left"}</span>
+              <span>{"// food eaten"}</span>
               <span className="tabular-nums text-accent-green">{score}/{WIN_SCORE}</span>
             </div>
             <div className="grid grid-cols-5 gap-2 w-fit" aria-label={`Score ${score} of ${WIN_SCORE}`}>

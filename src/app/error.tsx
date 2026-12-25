@@ -19,7 +19,7 @@ export default function Error({
       <p className='text-sm text-[#8ba6c1]'>{'// runtime error'}</p>
       <h1 className='text-2xl sm:text-4xl text-secondary-white'>Something went wrong</h1>
       <p className='max-w-md'>
-        <span className='text-[#4d5bce]'>throw</span>{' '}
+        <span className='text-gradient-blue'>throw</span>{' '}
         <span className='text-[#e99287]'>&quot;unexpected error&quot;</span>;
         {' '}An unexpected error occurred. Try again, or head back home.
       </p>

@@ -116,8 +116,8 @@ export const LineOfCode = ({
 }) => {
   return (
     <div className='flex items-start gap-3 sm:gap-4 text-xs sm:text-sm leading-6'>
-      <span className='w-6 text-right select-none shrink-0 text-secondary tabular-nums'>{line}</span>
-      <span className='select-none shrink-0 text-secondary'>{prefix}</span>
+      <span className='w-6 text-right select-none shrink-0 text-[#6f8aa5] tabular-nums'>{line}</span>
+      <span className='select-none shrink-0 text-[#6f8aa5]'>{prefix}</span>
       {code && code.startsWith("https") ? (
         <a
           href={code}

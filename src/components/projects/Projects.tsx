@@ -4,8 +4,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronDown, ImageOff, RotateCcw, SearchX, SlidersHorizontal, Smartphone, Star, WifiOff, X } from 'lucide-react'
 import GithubCorner from './GithubCorner'
 
-export type Tech = "React" | "Vue" | "Flutter" | "Kotlin" | "Typescript" | "NextJS" | "CSS" | "Laravel" | "Go" | "Python" | "Java" | "SpringBoot" | "Express" | "PostgreSQL" | "MySQL" | "Docker" | "RabbitMQ" | "Prometheus"
-const techs: Tech[] = ["React", "Vue", "Flutter", "Kotlin", "Typescript", "NextJS", "CSS", "Laravel", "Go", "Python", "Java", "SpringBoot", "Express", "PostgreSQL", "MySQL", "Docker", "RabbitMQ", "Prometheus"]
+export type Tech = "React" | "Vue" | "Flutter" | "Kotlin" | "Typescript" | "NextJS" | "CSS" | "Go" | "Python" | "Java" | "SpringBoot" | "Express" | "PostgreSQL" | "MySQL" | "Docker" | "RabbitMQ" | "Prometheus"
+const techs: Tech[] = ["React", "Vue", "Flutter", "Kotlin", "Typescript", "NextJS", "CSS", "Go", "Python", "Java", "SpringBoot", "Express", "PostgreSQL", "MySQL", "Docker", "RabbitMQ", "Prometheus"]
 export type ProjectTech = {
   image: string
   title: string
@@ -48,11 +48,6 @@ const projectTech: Record<Tech, ProjectTech> = {
     image: "icons/techs/css.svg",
     imageFilled: "icons/techs/filled/css.svg",
     title: "CSS"
-  },
-  Laravel: {
-    image: "icons/techs/laravel.svg",
-    imageFilled: "icons/techs/filled/laravel.svg",
-    title: "Laravel"
   },
   Go: {
     image: "icons/techs/go.svg",
@@ -120,7 +115,7 @@ export type Project = {
   featuredRank?: FeaturedRank
   demoStatus?: DemoStatus
   url?: string
-  githubUrl: string,
+  githubUrl?: string
   urlImagesDrive?: string
 }
 const initialProjects: Project[] = [
@@ -301,8 +296,6 @@ const initialProjects: Project[] = [
     demoStatus: "mobile",
     tech: ["Flutter"],
     description: "Palm Sugar E-commerce",
-    url: "https://github.com/edo6661/Palmers",
-    githubUrl: "https://github.com/edo6661/Palmers",
     urlImagesDrive: "https://drive.google.com/drive/u/1/folders/193SO99v8lhy2pLI8CIAL-eEgIv2MRJWd",
   },
   {
@@ -429,7 +422,7 @@ const categories: ("All" | ProjectCategory)[] = ["All", "Fullstack", "Frontend"]
 
 const TECH_GROUPS: { label: string; items: Tech[] }[] = [
   { label: "frontend", items: ["React", "Vue", "Typescript", "NextJS", "CSS"] },
-  { label: "backend", items: ["Go", "Python", "Java", "SpringBoot", "Express", "Laravel"] },
+  { label: "backend", items: ["Go", "Python", "Java", "SpringBoot", "Express"] },
   { label: "mobile", items: ["Flutter", "Kotlin"] },
   { label: "database", items: ["PostgreSQL", "MySQL"] },
   { label: "infra", items: ["Docker", "RabbitMQ", "Prometheus"] },
@@ -966,8 +959,8 @@ const RightSection = (
                 </div>
                 <div className='flex flex-col gap-4 py-5 px-4 sm:px-5 flex-1'>
                   <div className="flex flex-col gap-3">
-                    <div className='flex items-center justify-between gap-2'>
-                      <h2 className='line-clamp-1 text-lg font-medium text-secondary-white'>
+                    <div className='flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5'>
+                      <h2 className='text-lg font-medium text-secondary-white'>
                         {project.title}
                       </h2>
                       <CategoryBadge category={project.category} />

@@ -8,23 +8,41 @@
   }
 
   :root {
+    /* IDE palette as RGB channels, so Tailwind opacity modifiers (bg-line/50) work.
+       Change colors here; the plain tokens below and tailwind.config.ts read from these. */
+    --primary-dark-rgb: 1 22 39;
+    --primary-light-rgb: 1 18 33;
+    --secondary-default-rgb: 139 166 193;
+    --secondary-green-rgb: 60 144 147;
+    --secondary-blue-rgb: 77 91 206;
+    --secondary-white-rgb: 255 255 255;
+    --accent-orange-rgb: 254 165 95;
+    --accent-green-rgb: 67 217 173;
+    --accent-pink-rgb: 233 146 135;
+    --accent-purple-rgb: 201 139 223;
+    --accent-secondary-purple-rgb: 85 101 232;
+    --accent-code-rgb: 233 146 135;
+    --line-rgb: 30 45 61;
+    --gradient-blue-rgb: 124 138 240;
+    --gradient-green-rgb: 67 217 173;
+
     --primary-default: #01b8be;
-    --primary-dark: #011627;
-    --primary-light: #011221;
-    --secondary-default: #607b96;
-    --secondary-green: #3c9093;
-    --secondary-blue: #4d5bce;
-    --secondary-white: #ffffff;
-    --accent-orange: #fea55f;
+    --primary-dark: rgb(var(--primary-dark-rgb));
+    --primary-light: rgb(var(--primary-light-rgb));
+    --secondary-default: rgb(var(--secondary-default-rgb));
+    --secondary-green: rgb(var(--secondary-green-rgb));
+    --secondary-blue: rgb(var(--secondary-blue-rgb));
+    --secondary-white: rgb(var(--secondary-white-rgb));
+    --accent-orange: rgb(var(--accent-orange-rgb));
     --hovered-accent-orange: rgb(255, 178, 119);
-    --accent-green: #43d9ad;
-    --accent-pink: #e99287;
-    --accent-purple: #c98bdf;
-    --accent-secondary-purple: #5565e8;
-    --accent-code: rgb(233 146 135);
-    --line: #1e2d3d;
-    --gradient-blue: #4d5bce;
-    --gradient-green: #43d9ad;
+    --accent-green: rgb(var(--accent-green-rgb));
+    --accent-pink: rgb(var(--accent-pink-rgb));
+    --accent-purple: rgb(var(--accent-purple-rgb));
+    --accent-secondary-purple: rgb(var(--accent-secondary-purple-rgb));
+    --accent-code: rgb(var(--accent-code-rgb));
+    --line: rgb(var(--line-rgb));
+    --gradient-blue: rgb(var(--gradient-blue-rgb));
+    --gradient-green: rgb(var(--gradient-green-rgb));
     --background: 0 0% 100%;
     --foreground: 240 10% 3.9%;
     --card: 0 0% 100%;
@@ -87,7 +105,7 @@
     @apply bg-[#010C15] text-secondary-white;
     font-family: var(--font-fira-code), monospace;
     scrollbar-width: thin;
-    scrollbar-color: var(--secondary-default) var(--line);
+    scrollbar-color: rgb(var(--secondary-default-rgb) / 0.6) var(--line);
   }
   ::selection {
     background-color: rgba(67, 217, 173, 0.25);
@@ -102,7 +120,7 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background-color: var(--secondary-default);
+    background-color: rgb(var(--secondary-default-rgb) / 0.6);
     border-radius: 10px;
     border: 2px solid var(--line);
   }
@@ -356,11 +374,5 @@
   40%,
   80% {
     transform: rotate(10deg);
-  }
-}
-
-@media (max-width: 500px) {
-  .github-corner {
-    display: none;
   }
 }
