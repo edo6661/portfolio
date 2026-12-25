@@ -3,16 +3,22 @@ import Image from 'next/image';
 import React, { useEffect, useState } from 'react'
 import { aboutItems, AboutItems, AllItems, hobbiesItemsValues, imagesItem, personalInfoItemsValues, professionalInfoItemsValues, } from '@/constants/about';
 import { AnimatePresence, motion } from 'framer-motion';
+import { Download } from 'lucide-react';
 
 const yVariants = {
-  initial: { opacity: 0, y: -50 },
+  initial: { opacity: 0, y: -8 },
   animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: 50 },
-  transition: { duration: 0.5 },
-}
+  exit: { opacity: 0, y: 8 },
+};
 const yTransition = {
-  duration: 0.5
-}
+  duration: 0.2,
+};
+
+const SECTION_LABELS: Record<AboutItems, string> = {
+  'professional-info': 'Professional info',
+  'personal-info': 'Personal info',
+  hobbies: 'Hobbies',
+};
 
 const About = () => {
   const [activeItem, setActiveItem] = useState<AboutItems>("professional-info")
@@ -33,7 +39,8 @@ const About = () => {
   }, [activeItem])
 
   return (
-    <div className='text-secondary flex md:flex-row flex-col md:flex-1 min-h-[620px] items-stretch'>
+    <div className='text-secondary flex md:flex-row flex-col flex-1 md:min-h-[620px] items-stretch'>
+      <h1 className="sr-only">About Muhammad Ridho</h1>
       <FirstSectionAbout
         activeItem={activeItem}
         setActiveItem={setActiveItem}
@@ -60,66 +67,41 @@ export const ThirdSectionAbout = (
 ) => {
   const codeLines = getCodeLines(activeItemValue);
   return (
-    <div className='border-line border-r flex flex-col flex-1 min-h-full'>
-      <AnimatePresence mode="wait"
-        initial={false}
-      >
+    <div className='flex flex-col flex-1 min-w-0 min-h-full'>
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div
-          key={activeItemValue}
+          key={`tab-${activeItemValue}`}
           variants={yVariants}
           initial='initial'
           animate='animate'
           exit='exit'
           transition={yTransition}
           className='border-b border-line md:block hidden'>
-          <div className='text-secondary px-4 py-2 gap-4'>
-            <span>
-              {activeItemValue}
-            </span>
-
+          <div className='text-[#9bb3cb] px-4 py-2 text-sm flex items-center gap-2'>
+            <span>{activeItemValue}</span>
           </div>
         </motion.div>
       </AnimatePresence>
-      <AnimatePresence mode="wait"
-        initial={false}
-      >
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div
-          key={activeItemValue}
+          key={`code-${activeItemValue}`}
           variants={yVariants}
           initial='initial'
           animate='animate'
           exit='exit'
           transition={yTransition}
-          className='flex flex-col gap-2 pl-2 pr-8 py-2 relative flex-1 h-full'>
-          <ScrollBarCode />
-          <div
-
-          >
-            {codeLines.map((item, index) => (
-              <LineOfCode
-                key={index}
-                line={item.line}
-                prefix={item.prefix}
-                code={item.code}
-              />
-            ))}
-          </div>
-
-
+          className='flex flex-col gap-1 px-4 sm:px-6 py-4 flex-1 overflow-y-auto'>
+          {codeLines.map((item, index) => (
+            <LineOfCode
+              key={index}
+              line={item.line}
+              prefix={item.prefix}
+              code={item.code}
+            />
+          ))}
         </motion.div>
       </AnimatePresence>
-
     </div>
-  )
-}
-
-
-export const ScrollBarCode = () => {
-  return (
-    <>
-      <div className='right-7 top-0 bg-line absolute z-10 w-[1px] h-full' />
-      <div className='right-1 top-1 absolute z-10 w-5 h-2 bg-[#607B96]' />
-    </>
   )
 }
 
@@ -133,12 +115,21 @@ export const LineOfCode = ({
   code?: string
 }) => {
   return (
-    <div className='flex gap-4'>
-      <span>{line}</span>
-      <span>{prefix}</span>
-      {code && code.startsWith("https") ? <a href={code} target='_blank' className='border-b border-secondary-white hover:text-secondary-white transition-colors duration-150'>
-        {code}
-      </a> : <span>{code}</span>}
+    <div className='flex items-start gap-3 sm:gap-4 text-xs sm:text-sm leading-6'>
+      <span className='w-6 text-right select-none shrink-0 text-[#6f8aa5] tabular-nums'>{line}</span>
+      <span className='select-none shrink-0 text-[#6f8aa5]'>{prefix}</span>
+      {code && code.startsWith("https") ? (
+        <a
+          href={code}
+          target='_blank'
+          rel='noreferrer'
+          className='text-accent-pink border-b border-accent-pink/50 hover:text-secondary-white hover:border-secondary-white break-all transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange rounded-sm'
+        >
+          {code}
+        </a>
+      ) : (
+        <span className='text-[#8ba6c1] break-words min-w-0'>{code}</span>
+      )}
     </div>
   )
 }
@@ -152,30 +143,41 @@ export const FirstSectionAbout = (
   const handleClick = (item: AboutItems) => {
     setActiveItem(item)
   }
-  return <div
-
-    className="px-6 py-4 border-line md:border-r border-b md:w-fit w-full shrink-0 flex md:flex-col justify-around md:justify-start items-center space-x-4 md:space-y-4 md:space-x-0"
-  >
-    {aboutItems.map((item) => (
-      <motion.button
-        key={item}
-        onClick={() => handleClick(item)}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.95 }}
-        className={`flex items-center gap-2 ${activeItem === item ? 'opacity-100' : 'opacity-50'} 
-        transition-opacity duration-300 ease-in-out hover:opacity-100
-      `}
-      >
-        <Image
-          src={imagesItem[item]}
-          alt={item}
-          width={24}
-          height={24}
-        />
-      </motion.button>
-    ))}
-  </div>
-
+  return (
+    <div
+      role="toolbar"
+      aria-label="About categories"
+      className="px-4 sm:px-5 py-3 md:py-4 border-line md:border-r border-b md:border-b-0 md:w-fit w-full shrink-0 flex md:flex-col justify-around md:justify-start items-center gap-4"
+    >
+      {aboutItems.map((item) => {
+        const isActive = activeItem === item;
+        const label = SECTION_LABELS[item];
+        return (
+          <motion.button
+            key={item}
+            type="button"
+            aria-label={label}
+            title={label}
+            aria-pressed={isActive}
+            onClick={() => handleClick(item)}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.95 }}
+            className={`flex items-center justify-center p-1.5 rounded-sm transition-opacity duration-200 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange ${
+              isActive ? 'opacity-100' : 'opacity-50'
+            }`}
+          >
+            <Image
+              src={imagesItem[item]}
+              alt=""
+              aria-hidden="true"
+              width={24}
+              height={24}
+            />
+          </motion.button>
+        );
+      })}
+    </div>
+  )
 }
 
 export const SecondSectionAbout = (
@@ -189,106 +191,107 @@ export const SecondSectionAbout = (
     activeItem === 'personal-info' ? personalInfoItemsValues :
       hobbiesItemsValues
 
-
-  return <div
-
-    className='border-line border-r w-full md:w-fit md:flex md:flex-col shrink-0 md:min-w-[200px] md:justify-start'
-  >
-    <AnimatePresence mode="wait"
-      initial={false}
-
-
-    >
-      <motion.div
-        key={activeItem}
-        variants={yVariants}
-        initial='initial'
-        animate='animate'
-        exit='exit'
-        transition={yTransition}
-        className=' border-line text-secondary-white px-4 py-2 flex items-center gap-2 border-b '>
-        <Image
-          src="icons/arrow.svg"
-          alt="Arrow"
-          width={12}
-          height={12}
-          style={{
-            width: 12,
-            height: 12,
-          }}
-        />
-        <span>
-          {activeItem}
-        </span>
-      </motion.div>
-    </AnimatePresence>
-    <AnimatePresence mode='wait'
-      initial={false}
-    >
-      <motion.div
-        key={activeItem}
-        initial={{ opacity: 0, y: -50 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: 50 }}
-        transition={{ duration: 0.5 }}
-        className='px-4 py-2 space-y-2 md:border-b border-line border-b'>
-        {items.map((item, i) => (
-          <motion.button
-
-            key={item}
-            onClick={() => setActiveItemValue(item)}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className={`flex items-center gap-2`}
-          >
-            <IconFolderText
-              icon='icons/diple.svg'
-              altIcon={`Diple ${i + 1}`}
-              folder={`icons/folder${i + 1}.svg`}
-              altFolder={`Folder ${i + 1}`}
-              text={item}
-              isActive={activeItemValue === item}
-            />
-          </motion.button>
-        ))}
-      </motion.div>
-    </AnimatePresence>
-  </div>
-
-
+  return (
+    <div className='border-line md:border-r w-full md:w-fit md:flex md:flex-col shrink-0 md:min-w-[220px] md:justify-start'>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={`header-${activeItem}`}
+          variants={yVariants}
+          initial='initial'
+          animate='animate'
+          exit='exit'
+          transition={yTransition}
+          className='border-line text-secondary-white px-4 py-2 text-sm flex items-center gap-2 border-b'>
+          <Image
+            src="icons/arrow.svg"
+            alt=""
+            aria-hidden="true"
+            width={12}
+            height={12}
+            style={{
+              width: 12,
+              height: 12,
+            }}
+          />
+          <span>{activeItem}</span>
+        </motion.div>
+      </AnimatePresence>
+      <AnimatePresence mode='wait' initial={false}>
+        <motion.div
+          key={`list-${activeItem}`}
+          variants={yVariants}
+          initial='initial'
+          animate='animate'
+          exit='exit'
+          transition={yTransition}
+          className='px-4 py-3 space-y-2 border-b border-line'>
+          {items.map((item, i) => {
+            const isActive = activeItemValue === item;
+            return (
+              <motion.button
+                key={item}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setActiveItemValue(item)}
+                whileHover={{ x: 2 }}
+                whileTap={{ scale: 0.98 }}
+                className='w-full text-left flex items-center gap-2 rounded-sm px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange'
+              >
+                <IconFolderText
+                  icon='icons/diple.svg'
+                  folder={`icons/folder${i + 1}.svg`}
+                  text={item}
+                  isActive={isActive}
+                />
+              </motion.button>
+            );
+          })}
+        </motion.div>
+      </AnimatePresence>
+      <div className='px-4 py-3 border-b border-line'>
+        <a
+          href='/cv.pdf'
+          download='Muhammad-Ridho-CV.pdf'
+          className='flex items-center gap-2 rounded-sm px-1 py-0.5 text-sm text-[#8ba6c1] hover:text-secondary-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange'
+        >
+          <Download className='size-4' aria-hidden='true' />
+          _download-cv
+        </a>
+      </div>
+    </div>
+  )
 }
 
-export const IconFolderText = ({ icon, folder, text, altFolder, altIcon, isActive = false }: {
+export const IconFolderText = ({ icon, folder, text, isActive = false }: {
   icon: string,
   folder: string,
-  altIcon: string,
-  altFolder: string,
   text: string,
   isActive?: boolean
 }) => (
-  <div className="flex items-center gap-2">
+  <div className="flex items-center gap-2 text-sm">
     <Image
       src={icon}
-      alt={altIcon}
+      alt=""
+      aria-hidden="true"
       width={12}
       height={12}
       style={{
         width: 12,
         height: 12,
         rotate: isActive ? '90deg' : '0deg',
-        transition: 'rotate 0.5s ease'
+        transition: 'rotate 0.25s ease'
       }}
     />
     <Image
       src={folder}
-      alt={altFolder}
+      alt=""
+      aria-hidden="true"
       width={16}
       height={16}
     />
-    <span className={`${isActive ? 'text-secondary-white' : 'text-secondary'} 
-      transition-color duration-300 ease-in-out hover:text-secondary-white
-      
-    `}>
+    <span className={`transition-colors duration-200 ease-in-out hover:text-secondary-white ${
+      isActive ? 'text-secondary-white' : 'text-[#8ba6c1]'
+    }`}>
       {text}
     </span>
   </div>
@@ -299,54 +302,74 @@ const getCodeLines = (activeItemValue: AllItems) => {
     case 'experience': {
       return [
         { line: 1, prefix: '/**', code: '' },
-        { line: 2, prefix: '*', code: 'Sari Asih Group (Fullstack Developer) - Feb 2026 to Present' },
-        { line: 3, prefix: '*', code: '- Engineered scalable system (Flutter & Node.js) with Clean Architecture, AWS Rekognition & Google ML Kit.' },
-        { line: 4, prefix: '*', code: '- Implemented TDD (Unit, Integration, E2E) using Vitest and Supertest.' },
-        { line: 5, prefix: '*', code: '- Architected automated CI/CD via GitHub Actions and Docker deployments.' },
-        { line: 6, prefix: '*', code: '- Provisioned VPS (Nginx, Netdata, Cloudflare, Rclone).' },
-        { line: 7, prefix: '*', code: '' },
-        { line: 8, prefix: '*', code: 'PT Asoka Indonesia (Fullstack Developer) - Jul 2025 to Feb 2026' },
-        { line: 9, prefix: '*', code: '- Built Meta WhatsApp Business bot handling 500+ daily interactions.' },
-        { line: 10, prefix: '*', code: '- Engineered Shopee Open Platform integration for real-time stock sync.' },
-        { line: 11, prefix: '*', code: '- Managed Debian VPS, hardened security, optimized Redis/MySQL.' },
-        { line: 12, prefix: '*', code: '- Built WebSocket-based Live Chat system bridging web & Meta WA API.' },
-        { line: 13, prefix: '*', code: '' },
-        { line: 14, prefix: '*', code: 'PT Fujiyama (Fullstack Developer) - Dec 2024 to May 2025' },
-        { line: 15, prefix: '*', code: '- Built Laravel & Livewire web apps deployed via Railway & Cloudflare.' },
-        { line: 16, prefix: '*', code: '- Managed efficient asset storage using Cloudflare R2.' },
-        { line: 17, prefix: '*', code: '' },
-        { line: 18, prefix: '*', code: 'Bakrie Center Foundation (Leader Mobile Developer) - Sep 2024 to Dec 2024' },
-        { line: 19, prefix: '*', code: '- Led mobile dev team using Agile Scrum (sprint planning, retros).' },
-        { line: 20, prefix: '*', code: '- Developed Kotlin app with Jetpack Compose, Dagger Hilt, Room, Retrofit.' },
-        { line: 21, prefix: '*', code: '' },
-        { line: 22, prefix: '*', code: 'SoarX (Internship Junior Fullstack) - Aug 2023 to Feb 2024' },
-        { line: 23, prefix: '*', code: '- Rebuilt legacy projects using Next.js 14 and TailwindCSS.' },
-        { line: 24, prefix: '*', code: '- Improved SEO, integrated analytics, implemented SSR.' },
-        { line: 25, prefix: '*', code: '' },
-        { line: 26, prefix: '*', code: 'PROJECTS:' },
-        { line: 27, prefix: '*', code: 'PT Warna Makmur Abadi (Mobile Developer) - Feb 2025 to Feb 2026' },
-        { line: 28, prefix: '*', code: '- Engineered Flutter-based app with Midtrans Payment Gateway.' },
-        { line: 29, prefix: '*', code: '' },
-        { line: 30, prefix: '*', code: 'PT Reoncy Indo Abadi (Web Developer) - Dec 2024 to Feb 2025' },
-        { line: 31, prefix: '*', code: '- Implemented SEO, configured Cloudflare, Vercel Analytics, DNS.' },
-        { line: 32, prefix: '*/', code: '' },
+        { line: 2, prefix: '*', code: 'PT Mitra Bali Sukses (Mie Gacoan) (Fullstack Developer) - June 2026 to December 2026' },
+        { line: 3, prefix: '*', code: '- Developed & maintained features across Vue, Flutter, Go, Python, and PHP in microservices.' },
+        { line: 4, prefix: '*', code: '- Managed and monitored containerized environments with Docker, Kubernetes, and Portainer.' },
+        { line: 5, prefix: '*', code: '- Supported enterprise infra: Jenkins, GitLab (SSO), Kong Gateway, Kafka, Xyops, Load Balancing.' },
+        { line: 6, prefix: '*', code: '' },
+        { line: 7, prefix: '*', code: 'Sari Asih Group (Fullstack Developer) - June 2025 to June 2026' },
+        { line: 8, prefix: '*', code: '- Engineered scalable system (Flutter & Node.js) with Clean Architecture, AWS Rekognition, Google ML Kit & geolocation.' },
+        { line: 9, prefix: '*', code: '- Implemented TDD (Unit, Integration, E2E) using Vitest and Supertest.' },
+        { line: 10, prefix: '*', code: '- Architected automated CI/CD via GitHub Actions and Docker / Docker Compose deployments.' },
+        { line: 11, prefix: '*', code: '- Provisioned VPS (Nginx Proxy Manager, Netdata, Cloudflare, Rclone backups).' },
+        { line: 12, prefix: '*', code: '' },
+        { line: 13, prefix: '*', code: 'PT Asoka Indonesia (Fullstack Developer) - June 2024 to June 2025' },
+        { line: 14, prefix: '*', code: '- Built Meta WhatsApp Business bot handling 500+ daily interactions (-40% support workload).' },
+        { line: 15, prefix: '*', code: '- Engineered Shopee Open Platform integration for real-time stock sync (10+ hrs/week saved).' },
+        { line: 16, prefix: '*', code: '- Hardened Debian VPS security and optimized Redis/MySQL for 99.9% uptime.' },
+        { line: 17, prefix: '*', code: '- Built WebSocket-based Live Chat system bridging web dashboard & Meta WhatsApp API.' },
+        { line: 18, prefix: '*', code: '' },
+        { line: 19, prefix: '*', code: 'PT Fujiyama (Fullstack Developer) - December 2023 to June 2024' },
+        { line: 20, prefix: '*', code: '- Built & maintained Laravel & Livewire web apps deployed via Railway & Cloudflare (90+ Lighthouse, -30% server response time).' },
+        { line: 21, prefix: '*', code: '- Managed efficient asset storage using Cloudflare R2 to optimize delivery and reduce bandwidth cost.' },
+        { line: 22, prefix: '*', code: '' },
+        { line: 23, prefix: '*', code: 'Bakrie Center Foundation (Leader Mobile Developer - Bangkit) - June 2023 to December 2023' },
+        { line: 24, prefix: '*', code: '- Led mobile dev team using Agile Scrum (sprint planning, stand-ups, retros).' },
+        { line: 25, prefix: '*', code: '- Developed Kotlin app with Jetpack Compose, Dagger Hilt, Room, Retrofit for internal ops.' },
+        { line: 26, prefix: '*', code: '' },
+        { line: 27, prefix: '*', code: 'SoarX (Internship Junior Fullstack) - December 2022 to June 2023' },
+        { line: 28, prefix: '*', code: '- Rebuilt legacy projects using Next.js 14 and TailwindCSS (50% faster page load time).' },
+        { line: 29, prefix: '*', code: '- Improved SEO, integrated analytics, and implemented SSR with serverless DB (CockroachDB, MySQL).' },
+        { line: 30, prefix: '*', code: '' },
+        { line: 31, prefix: '*', code: 'PROFESSIONAL PROJECTS:' },
+        { line: 32, prefix: '*', code: 'XR Summit (Front-End Developer) - June 2026 to August 2026' },
+        { line: 33, prefix: '*', code: '- Built interactive event website with React, Framer Motion, and Sanity Headless CMS.' },
+        { line: 34, prefix: '*', code: '' },
+        { line: 35, prefix: '*', code: 'Lithium Fire Killer (Fullstack Developer) - April 2026 to June 2026' },
+        { line: 36, prefix: '*', code: '- Engineered interactive product website (React, Framer Motion) with YUKK Payment Gateway.' },
+        { line: 37, prefix: '*', code: '' },
+        { line: 38, prefix: '*', code: 'PT. Famindo Alfa Spektrum Teknologi (Fullstack Developer) - September 2025 to March 2026' },
+        { line: 39, prefix: '*', code: '- Built responsive corporate website (React, Framer Motion) with Firebase backend & CMS.' },
+        { line: 40, prefix: '*', code: '' },
+        { line: 41, prefix: '*', code: 'Sinergi Satu Daya (Front-End Developer) - November 2025 to April 2026' },
+        { line: 42, prefix: '*', code: '- Created static company profile website using React and Framer Motion.' },
+        { line: 43, prefix: '*', code: '' },
+        { line: 44, prefix: '*', code: 'PT Warna Makmur Abadi (Mobile Developer) - March 2025 to August 2025' },
+        { line: 45, prefix: '*', code: '- Engineered Flutter-based mobile app with Midtrans Payment Gateway per MoU deliverables.' },
+        { line: 46, prefix: '*', code: '' },
+        { line: 47, prefix: '*', code: 'PT Reoncy Indo Abadi (Web Developer) - December 2024 to February 2025' },
+        { line: 48, prefix: '*', code: '- Implemented SEO, Google/Cloudflare/Vercel Analytics, and Cloudflare DNS/CDN management.' },
+        { line: 49, prefix: '*/', code: '' },
       ];
     }
     case 'hard-skills': {
       return [
         { line: 1, prefix: '/**', code: '' },
-        { line: 2, prefix: '*', code: 'Hard Skills & Tools:' },
-        { line: 3, prefix: '*', code: 'Front-End: React, Vue, TailwindCSS' },
-        { line: 4, prefix: '*', code: 'Fullstack: Next.js, Nuxt, Laravel' },
-        { line: 5, prefix: '*', code: 'Mobile: Kotlin, Jetpack Compose, Flutter, React Native' },
-        { line: 6, prefix: '*', code: 'Backend & DB: Node.js/Express, PostgreSQL, MySQL, MongoDB, GraphQL' },
-        { line: 7, prefix: '*', code: 'DevOps & Architecture: Docker, CI/CD (GitHub Actions), Clean Architecture, TDD' },
-        { line: 8, prefix: '*', code: 'Tools: Git, GitHub, Figma, Railway, Vercel, Cloudflare' },
+        { line: 2, prefix: '*', code: 'Technical Skills:' },
+        { line: 3, prefix: '*', code: 'Front-End Developer: React, Vue, TailwindCSS, Framer Motion' },
+        { line: 4, prefix: '*', code: 'Fullstack Developer: Next.js, Nuxt' },
+        { line: 5, prefix: '*', code: 'DevOps & Architecture: Microservices, Docker, Kubernetes, Portainer, Jenkins, GitLab CI/CD, Kong Gateway, Kafka, Xyops, Load Balancing' },
+        { line: 6, prefix: '*', code: 'Mobile: Kotlin, Jetpack Compose, Flutter, React Native' },
+        { line: 7, prefix: '*', code: 'Backend & DB: Go, Python, PHP, Laravel, Node.js, PostgreSQL, MySQL, MongoDB, Firebase, GraphQL' },
+        { line: 8, prefix: '*', code: 'Tools & Identity: Git, GitHub, Sanity, Figma, Railway, Vercel, Cloudflare, SSO Integrations' },
         { line: 9, prefix: '*', code: '' },
-        { line: 10, prefix: '*', code: 'Certifications:' },
-        { line: 11, prefix: '*', code: 'Alibaba Cloud Certification (Oct 2025)' },
-        { line: 12, prefix: '*', code: 'Dicoding: Frontend, Intermediate Android, ML for Android, Jetpack Compose' },
-        { line: 13, prefix: '*/', code: '' },
+        { line: 10, prefix: '*', code: 'Certificates:' },
+        { line: 11, prefix: '*', code: 'Alibaba Cloud Certification (valid until October 2025)' },
+        { line: 12, prefix: '*', code: 'Frontend Development - Dicoding (valid until October 2026)' },
+        { line: 13, prefix: '*', code: 'Intermediate Android Development - Dicoding (valid until November 2027)' },
+        { line: 14, prefix: '*', code: 'Machine Learning for Android - Dicoding (valid until November 2027)' },
+        { line: 15, prefix: '*', code: 'Build Android Applications with Jetpack Compose - Dicoding (valid until December 2027)' },
+        { line: 16, prefix: '*/', code: '' },
       ];
     }
     case 'soft-skills': {
@@ -362,10 +385,10 @@ const getCodeLines = (activeItemValue: AllItems) => {
       return [
         { line: 1, prefix: '/**', code: '' },
         { line: 2, prefix: '*', code: 'SUMMARY:' },
-        { line: 3, prefix: '*', code: 'Full Stack & Mobile Developer specializing in scalable apps & business workflows.' },
-        { line: 4, prefix: '*', code: 'Proficient in Next.js, Laravel, Flutter, Node.js, and DevOps (Docker, CI/CD).' },
-        { line: 5, prefix: '*', code: 'Experienced in Clean Architecture, TDD, and leading Agile Scrum teams.' },
-        { line: 6, prefix: '*', code: 'Committed to delivering secure, high-performance software solutions.' },
+        { line: 3, prefix: '*', code: 'Full Stack & Mobile Developer specializing in building scalable applications and automating business workflows.' },
+        { line: 4, prefix: '*', code: 'Proficient in modern frameworks (Next.js, Vue, Laravel, Flutter, React) and backend technologies (Go, Python, Node.js).' },
+        { line: 5, prefix: '*', code: 'Experienced in Microservices architectures, Clean Architecture, and enterprise DevOps tools' },
+        { line: 6, prefix: '*', code: '(Docker, Kubernetes, Kafka, Jenkins, GitLab) for secure, high-performance software solutions.' },
         { line: 7, prefix: '*/', code: '' },
       ];
     }
@@ -374,11 +397,15 @@ const getCodeLines = (activeItemValue: AllItems) => {
         { line: 1, prefix: '/**', code: '' },
         { line: 2, prefix: '*', code: 'Education:' },
         { line: 3, prefix: '*', code: 'Global Institute Technology And Business (2022 - 2026)' },
-        { line: 4, prefix: '*', code: 'Undergraduate in Software Engineering, GPA: 3.81/4.00' },
+        { line: 4, prefix: '*', code: 'Major: Software Engineering | GPA: 3.81 / 4.00' },
         { line: 5, prefix: '*', code: '' },
-        { line: 6, prefix: '*', code: 'Achievements:' },
-        { line: 7, prefix: '*', code: 'Best Team Award - Bangkit Capstone Project (Google x GoTo x Traveloka)' },
-        { line: 8, prefix: '*/', code: '' },
+        { line: 6, prefix: '*', code: 'Training:' },
+        { line: 7, prefix: '*', code: 'One Day Experience as IT Team, Visionet (October 2023)' },
+        { line: 8, prefix: '*', code: 'Bangkit Program (Google x GoTo x Traveloka) - Mobile Development Path (September 2024 - December 2024)' },
+        { line: 9, prefix: '*', code: '' },
+        { line: 10, prefix: '*', code: 'Achievements:' },
+        { line: 11, prefix: '*', code: 'Best Team Award in collaboration with Bakrie Center Foundation - Bangkit Capstone Project (Google x GoTo x Traveloka)' },
+        { line: 12, prefix: '*/', code: '' },
       ];
     }
     case 'films': {
@@ -434,16 +461,18 @@ const getCodeLines = (activeItemValue: AllItems) => {
         { line: 3, prefix: '*', code: 'Name: Muhammad Ridho (Edo)' },
         { line: 4, prefix: '*', code: 'Location: Tangerang, Banten' },
         { line: 5, prefix: '*', code: 'Email: muhammadridho5654@gmail.com' },
-        { line: 6, prefix: '*/', code: '' },
+        { line: 6, prefix: '*', code: 'Phone: +62 89649762100' },
+        { line: 7, prefix: '*/', code: '' },
       ];
     }
     case 'professional-info': {
       return [
         { line: 1, prefix: '/**', code: '' },
         { line: 2, prefix: '*', code: 'Professional Info:' },
-        { line: 3, prefix: '*', code: 'Role: Software Engineer / Fullstack Developer' },
-        { line: 4, prefix: '*', code: 'Current: Head of IT & Fullstack Developer @ Sari Asih Group' },
-        { line: 5, prefix: '*/', code: '' },
+        { line: 3, prefix: '*', code: 'Role: Fullstack & Mobile Developer' },
+        { line: 4, prefix: '*', code: 'Latest: Fullstack Developer @ PT Mitra Bali Sukses (Mie Gacoan)' },
+        { line: 5, prefix: '*', code: 'Location: Tangerang, Banten' },
+        { line: 6, prefix: '*/', code: '' },
       ];
     }
     default: {

@@ -1,11 +1,11 @@
 "use client"
 import Image from 'next/image'
-import React, { useEffect, useMemo, useState } from 'react'
-import { Smartphone, Star, WifiOff } from 'lucide-react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { ChevronDown, ImageOff, RotateCcw, SearchX, SlidersHorizontal, Smartphone, Star, WifiOff, X } from 'lucide-react'
 import GithubCorner from './GithubCorner'
 
-export type Tech = "React" | "Vue" | "Flutter" | "Kotlin" | "Typescript" | "NextJS" | "CSS" | "Laravel" | "Go" | "Python" | "Java" | "SpringBoot" | "Express"
-const techs: Tech[] = ["React", "Vue", "Flutter", "Kotlin", "Typescript", "NextJS", "CSS", "Laravel", "Go", "Python", "Java", "SpringBoot", "Express"]
+export type Tech = "React" | "Vue" | "Flutter" | "Kotlin" | "Typescript" | "NextJS" | "CSS" | "Go" | "Python" | "Java" | "SpringBoot" | "Express" | "PostgreSQL" | "MySQL" | "Docker" | "RabbitMQ" | "Prometheus"
+const techs: Tech[] = ["React", "Vue", "Flutter", "Kotlin", "Typescript", "NextJS", "CSS", "Go", "Python", "Java", "SpringBoot", "Express", "PostgreSQL", "MySQL", "Docker", "RabbitMQ", "Prometheus"]
 export type ProjectTech = {
   image: string
   title: string
@@ -49,11 +49,6 @@ const projectTech: Record<Tech, ProjectTech> = {
     imageFilled: "icons/techs/filled/css.svg",
     title: "CSS"
   },
-  Laravel: {
-    image: "icons/techs/laravel.svg",
-    imageFilled: "icons/techs/filled/laravel.svg",
-    title: "Laravel"
-  },
   Go: {
     image: "icons/techs/go.svg",
     imageFilled: "/icons/techs/filled/go.png",
@@ -78,10 +73,35 @@ const projectTech: Record<Tech, ProjectTech> = {
     image: "icons/techs/express.svg",
     imageFilled: "/icons/techs/filled/express.svg",
     title: "Express"
+  },
+  PostgreSQL: {
+    image: "icons/techs/postgresql.svg",
+    imageFilled: "/icons/techs/filled/postgresql.svg",
+    title: "PostgreSQL"
+  },
+  MySQL: {
+    image: "icons/techs/mysql.svg",
+    imageFilled: "/icons/techs/filled/mysql.svg",
+    title: "MySQL"
+  },
+  Docker: {
+    image: "icons/techs/docker.svg",
+    imageFilled: "/icons/techs/filled/docker.svg",
+    title: "Docker"
+  },
+  RabbitMQ: {
+    image: "icons/techs/rabbitmq.svg",
+    imageFilled: "/icons/techs/filled/rabbitmq.svg",
+    title: "RabbitMQ"
+  },
+  Prometheus: {
+    image: "icons/techs/prometheus.svg",
+    imageFilled: "/icons/techs/filled/prometheus.svg",
+    title: "Prometheus"
   }
 }
 
-export type FeaturedRank = 1 | 2 | 3
+export type FeaturedRank = 1 | 2 | 3 | 4
 export type ProjectCategory = "Fullstack" | "Frontend"
 export type DemoStatus = "offline" | "mobile"
 
@@ -95,25 +115,22 @@ export type Project = {
   featuredRank?: FeaturedRank
   demoStatus?: DemoStatus
   url?: string
-  githubUrl: string,
+  githubUrl?: string
   urlImagesDrive?: string
 }
 const initialProjects: Project[] = [
-
   {
     image: "/images/projects/nakama/1.png",
-    title: "Nakama HRIS",
+    title: "HRIS Nakama",
     category: "Fullstack",
     featuredRank: 1,
-    tech: ["Go", "Python", "React", "Typescript", "CSS"],
-    description: "Multi-tenant Indonesian HRIS covering end-to-end recruitment, attendance, payroll, and performance, paired with a dedicated Python AI service routed through a Go API gateway.",
+    tech: ["Go", "Python", "React", "Typescript", "CSS", "PostgreSQL", "Docker"],
+    description: "Multi-tenant HRIS covering PPh 21 TER & BPJS payroll, geofenced biometric attendance, leave/KPI workflows, recruitment onboarding, and AI HR services.",
     highlights: [
-      "Recruitment lifecycle: manpower request → public careers portal & CV apply → Kanban hiring pipeline → offering letter PDF → employee onboarding",
-      "Master data & RBAC: company, branch, department, and position management with strict tenant isolation and role-based access (including payroll restrictions)",
-      "Attendance & leave: face recognition + GPS geofencing, automated ALPHA cron (23:59 WIB), leave ledger, and attendance correction requests",
-      "Payroll & compliance: PPh 21 TER (PP 58/2023), BPJS caps, formula snapshot per period, and payslip PDF generation",
-      "Analytics & performance: workforce, attendance, and payroll reports/exports, plus quarterly team KPIs",
-      "AI for HR (Python / FastAPI, LangChain / LangGraph via Go gateway): CV auto-fill, document RAG, and an RBAC-aware guarded HR chatbot",
+      "Engineered a multi-tenant HRIS covering payroll (PPh 21 TER & BPJS), geofenced biometric attendance, leave/KPI workflows, and recruitment-to-employee onboarding.",
+      "Implemented on-device TensorFlow.js face embeddings with backend cosine similarity matching, plus SSE for real-time updates.",
+      "Applied Go Clean Architecture with PostgreSQL (pgvector) tenant isolation and Cloudflare R2 for secure document and media storage.",
+      "Integrated Python FastAPI AI services (LangChain, LangGraph, RAG, Gemini) for CV parsing, document Q&A, and HR assistance.",
     ],
     url: "https://hris.edawg.my.id",
     githubUrl: "https://github.com/edo6661/nakama",
@@ -121,17 +138,15 @@ const initialProjects: Project[] = [
   },
   {
     image: "/images/projects/kopinusa/1.png",
-    title: "KopiNusa POS",
+    title: "POS Kopi Nusa",
     category: "Fullstack",
     featuredRank: 2,
-    tech: ["Java", "SpringBoot", "Vue", "Typescript", "Python", "CSS"],
-    description: "Multi-branch Indonesian F&B Point of Sale and AI Back-Office Copilot powered by a Java 25 / Spring Boot 4.2 core and a LangGraph read-only SQL analytics service.",
+    tech: ["Java", "SpringBoot", "Vue", "Typescript", "Python", "CSS", "PostgreSQL", "Docker"],
+    description: "Multi-branch F&B POS with visual table map, menu modifiers, Cash & QRIS checkout, thermal receipt printing, and an AI Store Manager Copilot.",
     highlights: [
-      "POS counter & table map: modifier modal, SQL cross-sell, OPEN_BILL table management, Cash & simulated QRIS checkout, and 58mm/80mm thermal receipts",
-      "Financial integrity: whole-integer IDR math (Math.round per step), Dine-In 5% Service Charge, PB1 10%, and Supervisor PIN-gated discounts (>15%) & voids",
-      "Shift & inventory ledger: blind shift cash reconciliation blocking OPEN_BILL close, immutable stock mutation ledger, opname variance, and HMAC-SHA256 webhook logs",
-      "Owner analytics (Asia/Jakarta WIB): 30-day revenue, HPP/COGS, gross profit, anomaly signals, and Excel/PDF exports",
-      "AI Store Manager Copilot (Python / FastAPI + LangGraph + sqlglot): read-only SELECT-only SQL analytics with automatic branch_id scoping via Spring Boot gateway",
+      "Built a multi-branch F&B POS (Spring Boot 4, Vue 3.5, TypeScript, Pinia) with visual table map, menu modifiers, Cash & QRIS checkout, and thermal receipt printing.",
+      "Enforced financial integrity via Rupiah tax/service charge math, blind shift reconciliation, Supervisor PIN-gated voids, and immutable stock mutation ledgers.",
+      "Delivered an owner AI Store Manager Copilot (Python, FastAPI, LangGraph, LangChain, Gemini) with read-only SQL guardrails for safe analytics queries.",
     ],
     url: "https://pos.edawg.my.id/",
     githubUrl: "https://github.com/edo6661/fnb-pos",
@@ -139,51 +154,107 @@ const initialProjects: Project[] = [
   },
   {
     image: "/images/projects/lokakavling/1.png",
-    title: "LokaKavling",
+    title: "Property & Kavling Management Platform",
     category: "Fullstack",
     featuredRank: 3,
-    tech: ["Express", "React", "Typescript", "CSS"],
-    description: "End-to-end Indonesian property developer ERP covering kavling inventory, sales, SPK construction, tax, and dedicated Agent, Bank, and Customer portals.",
+    tech: ["Express", "React", "Typescript", "CSS", "MySQL", "Docker"],
+    description: "End-to-end property & kavling platform (LokaKavling) spanning unit inventory, sales pipelines, SPK construction payroll, tax compliance, and multi-portal RBAC.",
     highlights: [
-      "Kavling & sales: cluster site plan, unit booking, and cash / installment / KPR payment schemes",
-      "SPK & construction: mandor and pengawas workflows, termin disbursement, kasbon, and worker payroll",
-      "Finance & tax: payment approval, PPh Final, PPN, agent commissions, notary fees, and KPR bank disbursement",
-      "Multi-portal RBAC: 9 roles across internal ERP, agent portal, bank view, and customer self-service",
-      "Documents & demo: SPR/PDF with QR verification, bilingual ID/EN UI, and 1-click role switcher",
+      "Built an end-to-end property & kavling platform spanning unit inventory, sales pipelines, SPK construction/contractor payroll, and PPh Final & PPN compliance.",
+      "Designed multi-portal access (internal, agent, bank, customer) with dynamic RBAC and real-time Socket.IO notifications.",
+      "Automated document workflows including PDF generation, QR verification, and Excel exports for sales and construction operations.",
     ],
     url: "https://kavling.edawg.my.id/",
     githubUrl: "https://github.com/edo6661/lokakavling",
     urlImagesDrive: "https://kavling.edawg.my.id/",
   },
   {
+    image: "/images/projects/nusawms/1.png",
+    title: "NusaWMS",
+    category: "Fullstack",
+    featuredRank: 4,
+    tech: ["Go", "React", "Typescript", "CSS", "PostgreSQL", "RabbitMQ", "Prometheus", "Docker"],
+    description: "High-concurrency warehouse management system with a visual rack map, FEFO stock allocation, event-driven fulfillment, and an interactive Chaos Lab.",
+    highlights: [
+      "Built a warehouse management system (Go, PostgreSQL, React 19) with a visual rack map, inbound putaway, cycle counts, FEFO outbound orders, and an append-only stock ledger.",
+      "Prevented overselling and deadlocks under concurrent orders using ordered row locks, capacity guards, and optimistic locking, verified with k6 and race-enabled integration tests.",
+      "Implemented reliable messaging on RabbitMQ with a transactional outbox, idempotent inbox, publisher confirms, and dead-letter queue replay.",
+      "Added a circuit breaker, structured logs with trace IDs, and Prometheus metrics, plus a Chaos Lab for running concurrency and failure scenarios live.",
+    ],
+    url: "https://wms.edawg.my.id/",
+    githubUrl: "https://github.com/edo6661/nusawms",
+    urlImagesDrive: "https://wms.edawg.my.id/",
+  },
+  {
+    image: "/images/projects/edawg/xr/1.png",
+    title: "XR Summit",
+    category: "Frontend",
+    tech: ["React", "CSS", "Typescript"],
+    description: "Interactive event website built with React, Framer Motion, and Sanity Headless CMS for dynamic event content management.",
+    highlights: [
+      "Built a highly interactive event website utilizing React and Framer Motion.",
+      "Integrated Sanity as a Headless CMS to enable dynamic and seamless content management for event details.",
+    ],
+    url: "https://xr-ruddy.vercel.app/",
+    githubUrl: "https://github.com/edo6661/XR",
+    urlImagesDrive: "https://xr-ruddy.vercel.app/",
+  },
+  {
     image: "/images/projects/edawg/lfk/1.png",
     title: "Lithium Fire Killer",
     category: "Fullstack",
     tech: ["React", "CSS", "Typescript"],
-    description: "Payment Gateway Integration for Lithium Fire Killer",
+    description: "Modern interactive product website built with React and Framer Motion, integrated with YUKK Payment Gateway for online transactions.",
+    highlights: [
+      "Engineered a modern, interactive product website using React and Framer Motion for smooth UI animations.",
+      "Integrated a secure Payment Gateway (YUKK) system to facilitate online transactions seamlessly.",
+    ],
     url: "https://www.lithiumfirekiller.com/lfk-x-arkiv",
     githubUrl: "https://github.com/edo6661/Lithium-Fire-Killer-Feature",
     urlImagesDrive: "https://www.lithiumfirekiller.com/lfk-x-arkiv",
   },
   {
     image: "/images/projects/edawg/famindo/1.png",
-    title: "Famindo",
-    category: "Frontend",
+    title: "PT. Famindo Alfa Spektrum Teknologi",
+    category: "Fullstack",
     tech: ["React", "CSS", "Typescript"],
-    description: "Landing Page for Famindo",
+    description: "Responsive corporate website built with React and Framer Motion, integrated with Firebase backend services and a CMS platform.",
+    highlights: [
+      "Developed a responsive corporate website utilizing React and Framer Motion to highlight company services and portfolios.",
+      "Integrated Firebase for backend services and a CMS platform to streamline content updates and data management.",
+    ],
     url: "https://pt-fast-famindo-alfa-spektrum-tekno.vercel.app/",
     githubUrl: "https://github.com/edo6661/PT-FAST-Famindo-Alfa-Spektrum-Teknologi",
     urlImagesDrive: "https://pt-fast-famindo-alfa-spektrum-tekno.vercel.app/",
   },
   {
-    image: "/images/projects/edawg/xr/1.png",
-    title: "XR",
+    image: "/images/projects/edawg/wma/1.jpg",
+    title: "PT Warna Makmur Abadi",
+    category: "Fullstack",
+    demoStatus: "mobile",
+    tech: ["Flutter"],
+    description: "Flutter-based mobile application with Midtrans Payment Gateway integration, delivered according to MoU milestones.",
+    highlights: [
+      "Engineered a Flutter-based mobile application with Midtrans Payment Gateway integration.",
+      "Managed project deliverables according to the MoU, ensuring timely delivery of high-value features.",
+    ],
+    url: "https://github.com/Rizz404/car_paint_client",
+    githubUrl: "https://github.com/Rizz404/car_paint_server",
+    urlImagesDrive: "https://drive.google.com/drive/folders/1MhZjOzsiq0awdpb0zRQ2x6aw15qRHxvR",
+  },
+  {
+    image: "/images/projects/edawg/herbs/1.jpg",
+    title: "PT Reoncy Indo Abadi",
     category: "Frontend",
-    tech: ["React", "CSS", "Typescript"],
-    description: "Landing Page for XR",
-    url: "https://xr-ruddy.vercel.app/",
-    githubUrl: "https://github.com/edo6661/XR",
-    urlImagesDrive: "https://xr-ruddy.vercel.app/",
+    tech: ["CSS"],
+    description: "Corporate web presence with SEO optimization, Google/Cloudflare/Vercel Analytics, and Cloudflare DNS & CDN management.",
+    highlights: [
+      "Implemented SEO strategies and configured Google, Cloudflare, & Vercel Analytics to track user behavior and traffic growth.",
+      "Managed domain registration and DNS configuration via Cloudflare, ensuring security and fast content delivery (CDN).",
+    ],
+    url: "https://reoncy.com",
+    githubUrl: "https://github.com/edo6661/herbs",
+    urlImagesDrive: "https://drive.google.com/drive/folders/1uiczCe9zc5hmeKNXUvJmAkfi3eVQNfWL",
   },
   {
     image: "/images/projects/edawg/twinly/1.jpeg",
@@ -225,8 +296,6 @@ const initialProjects: Project[] = [
     demoStatus: "mobile",
     tech: ["Flutter"],
     description: "Palm Sugar E-commerce",
-    url: "https://github.com/edo6661/Palmers",
-    githubUrl: "https://github.com/edo6661/Palmers",
     urlImagesDrive: "https://drive.google.com/drive/u/1/folders/193SO99v8lhy2pLI8CIAL-eEgIv2MRJWd",
   },
   {
@@ -321,29 +390,8 @@ const initialProjects: Project[] = [
     tech: ["CSS", "React", "Typescript"],
     description: "A movie web using the TMDB API",
     url: "https://moviebyaku-v1.vercel.app/",
-    githubUrl: "https://github.com/edo6661/animebyaku-v1-verceled",
+    githubUrl: "https://github.com/edo6661/moviebyaku-v1-verceled",
     urlImagesDrive: "https://drive.google.com/drive/folders/1hxEVQIm-0tIiJCKRyTsKEclBYC18W3oN",
-  },
-  {
-    image: "/images/projects/edawg/herbs/1.jpg",
-    title: "Palm Sugar Landing Page",
-    category: "Frontend",
-    tech: ["CSS"],
-    description: "A static landing page for a palm Sugar",
-    url: "https://reoncy.com",
-    githubUrl: "https://github.com/edo6661/herbs",
-    urlImagesDrive: "https://drive.google.com/drive/folders/1uiczCe9zc5hmeKNXUvJmAkfi3eVQNfWL",
-  },
-  {
-    image: "/images/projects/edawg/wma/1.jpg",
-    title: "Paint Car",
-    category: "Fullstack",
-    demoStatus: "mobile",
-    tech: ["Flutter"],
-    description: "Paint Car is a mobile application for painting cars",
-    url: "https://github.com/Rizz404/car_paint_client",
-    githubUrl: "https://github.com/Rizz404/car_paint_server",
-    urlImagesDrive: "https://drive.google.com/drive/folders/1MhZjOzsiq0awdpb0zRQ2x6aw15qRHxvR",
   },
   {
     image: "/images/projects/edawg/e-surat/1.jpg",
@@ -369,8 +417,23 @@ const initialProjects: Project[] = [
   },
 ];
 
-const initialTechs: Tech[] = ["React", "Vue", "Flutter", "Kotlin", "Typescript", "NextJS", "CSS", "Laravel", "Go", "Python", "Java", "SpringBoot", "Express"]
+const initialTechs: Tech[] = [...techs]
 const categories: ("All" | ProjectCategory)[] = ["All", "Fullstack", "Frontend"]
+
+const TECH_GROUPS: { label: string; items: Tech[] }[] = [
+  { label: "frontend", items: ["React", "Vue", "Typescript", "NextJS", "CSS"] },
+  { label: "backend", items: ["Go", "Python", "Java", "SpringBoot", "Express"] },
+  { label: "mobile", items: ["Flutter", "Kotlin"] },
+  { label: "database", items: ["PostgreSQL", "MySQL"] },
+  { label: "infra", items: ["Docker", "RabbitMQ", "Prometheus"] },
+]
+
+// Readable secondary text on dark panels (>= 4.5:1 on #011221), see DESIGN.md contrast notes.
+const SOFT_TEXT = "text-[#8ba6c1]"
+const FOCUS_RING =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange"
+
+const assetSrc = (path: string) => (path.startsWith("/") ? path : `/${path}`)
 
 const Projects = () => {
   const [selectedTech, setSelectedTech] = useState<Tech[]>(initialTechs)
@@ -378,11 +441,9 @@ const Projects = () => {
   const [projects] = useState<Project[]>(initialProjects)
 
   const onChangeTech = (tech: Tech) => {
-    if (selectedTech.includes(tech)) {
-      setSelectedTech(selectedTech.filter((t) => t !== tech))
-    } else {
-      setSelectedTech([...selectedTech, tech])
-    }
+    setSelectedTech((prev) =>
+      prev.includes(tech) ? prev.filter((t) => t !== tech) : [...prev, tech]
+    )
   }
   const filteredProjects = useMemo(() => {
     return projects.filter((project) => {
@@ -391,18 +452,19 @@ const Projects = () => {
       return matchesCategory && matchesTech
     })
   }, [projects, selectedTech, selectedCategory])
-  const allSelected = useMemo(() => selectedTech.length === techs.length, [selectedTech])
+  const allSelected = selectedTech.length === techs.length
   const onAllSelected = () => {
-    if (allSelected) {
-      setSelectedTech([])
-    } else {
-      setSelectedTech(techs)
-    }
+    setSelectedTech(allSelected ? [] : [...techs])
   }
-
+  const hasActiveFilters = !allSelected || selectedCategory !== "All"
+  const onResetFilters = () => {
+    setSelectedTech([...techs])
+    setSelectedCategory("All")
+  }
 
   return (
     <div className='text-secondary flex md:flex-row flex-col md:flex-1 min-h-[620px] items-stretch'>
+      <h1 className='sr-only'>Projects by Muhammad Ridho</h1>
       <LeftSection
         selectedTech={selectedTech}
         onChangeTech={onChangeTech}
@@ -410,19 +472,42 @@ const Projects = () => {
         onAllSelected={onAllSelected}
         selectedCategory={selectedCategory}
         onChangeCategory={setSelectedCategory}
+        hasActiveFilters={hasActiveFilters}
+        onResetFilters={onResetFilters}
       />
       <RightSection
         filteredProjects={filteredProjects}
-
+        totalProjects={projects.length}
+        hasActiveFilters={hasActiveFilters}
+        onResetFilters={onResetFilters}
       />
     </div>
   )
 }
 
+const SectionHeader = ({ title }: { title: string }) => (
+  <div className='flex gap-2 items-center px-4 py-2 border-b border-line w-full'>
+    <Image
+      src="/icons/arrow.svg"
+      alt=""
+      aria-hidden="true"
+      width={12}
+      height={12}
+      style={{ width: 12, height: 12 }}
+    />
+    <span className='text-secondary-white'>{title}</span>
+  </div>
+)
+
+const rowClass =
+  "flex items-center gap-2.5 px-2 py-1.5 -mx-2 rounded-sm cursor-pointer text-sm transition-colors hover:bg-line/50 focus-within:ring-2 focus-within:ring-accent-orange"
+const inputClass = "size-4 shrink-0 cursor-pointer accent-accent-green focus:outline-none"
+
 const LeftSection = (
   { selectedTech, onChangeTech,
     allSelected, onAllSelected,
-    selectedCategory, onChangeCategory
+    selectedCategory, onChangeCategory,
+    hasActiveFilters, onResetFilters
   }: {
     selectedTech: Tech[]
     onChangeTech: (tech: Tech) => void,
@@ -430,96 +515,113 @@ const LeftSection = (
     onAllSelected: () => void,
     selectedCategory: "All" | ProjectCategory,
     onChangeCategory: (category: "All" | ProjectCategory) => void
+    hasActiveFilters: boolean
+    onResetFilters: () => void
   }
 ) => {
+  const [mobileOpen, setMobileOpen] = useState(false)
   const isActive = (tech: Tech) => selectedTech.includes(tech)
+  const activeCount =
+    (allSelected ? 0 : selectedTech.length) + (selectedCategory !== "All" ? 1 : 0)
+
   return (
-    <div className='flex flex-col min-w-[200px] border-r border-line '>
-      <div className='flex gap-2 items-center px-4 py-2 border-b border-line w-full'>
-        <Image
-          src="icons/arrow.svg"
-          alt="Arrow"
-          width={12}
-          height={12}
-          style={{
-            width: 12,
-            height: 12,
-          }}
-        />
-        <span className='text-secondary-white'>
-          type
+    <aside
+      aria-label="Project filters"
+      className='flex flex-col md:w-[220px] md:min-w-[220px] md:shrink-0 border-b md:border-b-0 md:border-r border-line'
+    >
+      <button
+        type="button"
+        onClick={() => setMobileOpen((v) => !v)}
+        aria-expanded={mobileOpen}
+        aria-controls="project-filter-panel"
+        className={`md:hidden flex items-center justify-between gap-2 px-4 py-3 text-secondary-white hover:bg-line/40 transition-colors ${FOCUS_RING}`}
+      >
+        <span className='flex items-center gap-2'>
+          <SlidersHorizontal className='size-4' aria-hidden="true" />
+          filters{activeCount > 0 ? ` (${activeCount})` : ''}
         </span>
-      </div>
-      <div className='space-y-3 px-4 py-3 border-b border-line'>
-        {categories.map((category) => {
-          const active = selectedCategory === category
-          return (
-            <label
-              key={category}
-              htmlFor={`cat-${category}`}
-              className={`flex items-center gap-3 cursor-pointer text-sm ${active ? 'text-secondary-white' : 'text-secondary'}`}
-            >
-              <input
-                type='radio'
-                name='project-category'
-                id={`cat-${category}`}
-                checked={active}
-                onChange={() => onChangeCategory(category)}
-              />
-              <span>{category}</span>
-            </label>
-          )
-        })}
-      </div>
-      <div className='flex gap-2 items-center px-4 py-2 border-b border-line w-full'>
-        <Image
-          src="icons/arrow.svg"
-          alt="Arrow"
-          width={12}
-          height={12}
-          style={{
-            width: 12,
-            height: 12,
-          }}
+        <ChevronDown
+          className={`size-4 transition-transform ${mobileOpen ? 'rotate-180' : ''}`}
+          aria-hidden="true"
         />
-        <span className='text-secondary-white'>
-          projects
-        </span>
-      </div>
-      <div className='space-y-4 px-4 py-2 md:border-none border-b border-line'>
-        <div className='flex items-center gap-2'>
-          <div className="flex gap-4 items-center">
-            <div className="flex items-center gap-2">
-              <input type='checkbox'
-                checked={allSelected}
-                onChange={onAllSelected}
-                id='all'
-              />
+      </button>
 
-
-            </div>
-            <label
-              htmlFor='all'
-              className={`text-sm ${allSelected ? 'text-secondary-white' : 'text-secondary'}`}>
-              All
-            </label>
-
+      <div
+        id="project-filter-panel"
+        className={`${mobileOpen ? 'flex' : 'hidden'} md:flex flex-col border-t md:border-t-0 border-line`}
+      >
+        <SectionHeader title="type" />
+        <fieldset className='px-4 py-3 border-b border-line'>
+          <legend className='sr-only'>Project type</legend>
+          <div className='space-y-0.5'>
+            {categories.map((category) => {
+              const active = selectedCategory === category
+              return (
+                <label
+                  key={category}
+                  htmlFor={`cat-${category}`}
+                  className={`${rowClass} ${active ? 'text-secondary-white' : SOFT_TEXT}`}
+                >
+                  <input
+                    type='radio'
+                    name='project-category'
+                    id={`cat-${category}`}
+                    checked={active}
+                    onChange={() => onChangeCategory(category)}
+                    className={inputClass}
+                  />
+                  <span>{category}</span>
+                </label>
+              )
+            })}
           </div>
-        </div>
-        {techs.map((tech, i) => (
-          <TechCheckbox
-            key={i}
-            image={projectTech[tech].image}
-            isActive={isActive}
-            onChangeTech={onChangeTech}
-            tech={tech}
+        </fieldset>
 
-          />
+        <SectionHeader title="tech-stack" />
+        <fieldset className='px-4 py-3 space-y-4'>
+          <legend className='sr-only'>Technology stack</legend>
+          <label htmlFor='all' className={`${rowClass} ${allSelected ? 'text-secondary-white' : SOFT_TEXT}`}>
+            <input
+              type='checkbox'
+              checked={allSelected}
+              onChange={onAllSelected}
+              id='all'
+              className={inputClass}
+            />
+            <span>All</span>
+          </label>
+          {TECH_GROUPS.map((group) => (
+            <div key={group.label} role="group" aria-label={group.label} className='space-y-0.5'>
+              <p className='text-xs uppercase tracking-wider text-[#6f8aa5] mb-1' aria-hidden="true">
+                {`// ${group.label}`}
+              </p>
+              {group.items.map((tech) => (
+                <TechCheckbox
+                  key={tech}
+                  image={projectTech[tech].image}
+                  isActive={isActive}
+                  onChangeTech={onChangeTech}
+                  tech={tech}
+                />
+              ))}
+            </div>
+          ))}
+        </fieldset>
 
-        ))}
+        {hasActiveFilters && (
+          <div className='px-4 pb-4'>
+            <button
+              type="button"
+              onClick={onResetFilters}
+              className={`button text-xs py-1.5 px-3 flex items-center gap-1.5 ${FOCUS_RING}`}
+            >
+              <RotateCcw className='size-3' aria-hidden="true" />
+              reset-filters
+            </button>
+          </div>
+        )}
       </div>
-    </div>
-
+    </aside>
   )
 }
 
@@ -530,34 +632,33 @@ export const TechCheckbox = (
     isActive: (tech: Tech) => boolean,
     onChangeTech: (tech: Tech) => void
   }
-
 ) => {
-  return <div className='flex items-center gap-2'>
-    <div className="flex gap-4 items-center">
-      <div className="flex items-center gap-2">
-        <input type='checkbox'
-          id={tech}
-          checked={isActive(tech)}
-          onChange={() => onChangeTech(tech)}
-        />
-        <Image
-          src={image}
-          alt={tech}
-          width={20}
-          height={20}
-        />
-      </div>
-      <label
-        htmlFor={tech}
-        className={`text-sm ${isActive(tech) ? 'text-secondary-white' : 'text-secondary'}`}>
-        {tech}
-      </label>
-
-    </div>
-  </div>
-
-
+  const active = isActive(tech)
+  return (
+    <label
+      htmlFor={tech}
+      className={`${rowClass} ${active ? 'text-secondary-white' : SOFT_TEXT}`}
+    >
+      <input
+        type='checkbox'
+        id={tech}
+        checked={active}
+        onChange={() => onChangeTech(tech)}
+        className={inputClass}
+      />
+      <Image
+        src={assetSrc(image)}
+        alt=""
+        aria-hidden="true"
+        width={20}
+        height={20}
+        className={`size-5 object-contain transition-opacity ${active ? 'opacity-100' : 'opacity-60'}`}
+      />
+      <span>{tech}</span>
+    </label>
+  )
 }
+
 const DESC_PREVIEW_LENGTH = 100
 
 const FEATURED_STYLES: Record<
@@ -575,34 +676,39 @@ const FEATURED_STYLES: Record<
     label: "#1 flagship",
     stars: 3,
     cardClass:
-      "border-accent-orange/80 ring-1 ring-accent-orange/30 bg-gradient-to-b from-accent-orange/[0.07] via-primary-light to-primary-light shadow-[0_0_28px_-6px_rgba(254,165,95,0.42)]",
+      "border-accent-orange/70 ring-1 ring-accent-orange/25 bg-gradient-to-b from-accent-orange/[0.06] via-primary-light to-primary-light",
     topBarClass:
       "h-[3px] bg-gradient-to-r from-accent-orange via-[#ffd584] to-accent-orange",
-    badgeClass:
-      "border-accent-orange/70 bg-[#011627]/90 text-accent-orange shadow-[0_0_12px_rgba(254,165,95,0.28)]",
+    badgeClass: "border-accent-orange/70 bg-[#011627]/90 text-accent-orange",
     starClass: "fill-accent-orange text-accent-orange",
   },
   2: {
     label: "#2 featured",
     stars: 2,
     cardClass:
-      "border-accent-green/60 bg-gradient-to-b from-accent-green/[0.04] via-primary-light to-primary-light shadow-[0_0_20px_-8px_rgba(67,217,173,0.28)]",
+      "border-accent-green/55 bg-gradient-to-b from-accent-green/[0.04] via-primary-light to-primary-light",
     topBarClass:
       "h-[2px] bg-gradient-to-r from-accent-green/90 via-accent-green/50 to-accent-green/20",
-    badgeClass:
-      "border-accent-green/60 bg-[#011627]/90 text-accent-green",
+    badgeClass: "border-accent-green/60 bg-[#011627]/90 text-accent-green",
     starClass: "fill-accent-green text-accent-green",
   },
   3: {
     label: "#3 featured",
     stars: 1,
-    cardClass:
-      "border-accent-purple/45 shadow-[0_0_16px_-8px_rgba(201,139,223,0.2)]",
+    cardClass: "border-accent-purple/45 bg-primary-light",
     topBarClass:
       "h-[2px] bg-gradient-to-r from-accent-purple/75 to-accent-purple/20",
-    badgeClass:
-      "border-accent-purple/50 bg-[#011627]/90 text-accent-purple",
+    badgeClass: "border-accent-purple/50 bg-[#011627]/90 text-accent-purple",
     starClass: "fill-accent-purple text-accent-purple",
+  },
+  4: {
+    label: "#4 featured",
+    stars: 1,
+    cardClass: "border-secondary-blue/60 bg-primary-light",
+    topBarClass:
+      "h-[2px] bg-gradient-to-r from-[#9aa8ff]/75 to-[#9aa8ff]/20",
+    badgeClass: "border-[#9aa8ff]/50 bg-[#011627]/90 text-[#9aa8ff]",
+    starClass: "fill-[#9aa8ff] text-[#9aa8ff]",
   },
 }
 
@@ -610,10 +716,10 @@ const CategoryBadge = ({ category }: { category: ProjectCategory }) => {
   const isFullstack = category === "Fullstack"
   return (
     <span
-      className={`inline-flex items-center rounded-sm border px-2 py-0.5 text-[11px] font-normal tracking-wide shrink-0 ${
+      className={`inline-flex items-center rounded-sm border px-2 py-0.5 text-xs font-normal tracking-wide shrink-0 ${
         isFullstack
           ? "border-secondary-blue/50 bg-secondary-blue/15 text-[#9aa8ff]"
-          : "border-line bg-[#011627]/75 text-secondary-green"
+          : "border-line bg-[#011627]/75 text-[#5fc0c3]"
       }`}
     >
       {category.toLowerCase()}
@@ -644,7 +750,7 @@ const DEMO_STATUS_META: Record<
     footerNote: "no web demo",
     modalNote:
       "Mobile application — view source on GitHub or screenshots on Google Drive.",
-    badgeClass: "border-secondary/60 text-secondary-white",
+    badgeClass: "border-[#8ba6c1]/60 text-secondary-white",
     noticeClass: "border-line bg-[#011627]/60 text-secondary-white",
   },
 }
@@ -660,7 +766,7 @@ const DemoStatusBadge = ({
   const Icon = status === "offline" ? WifiOff : Smartphone
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border bg-[#011627]/90 px-2.5 py-0.5 text-[11px] font-medium tracking-wide backdrop-blur-sm ${meta.badgeClass} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border bg-[#011627]/90 px-2.5 py-0.5 text-xs font-medium tracking-wide ${meta.badgeClass} ${className}`}
     >
       <Icon className="size-3" aria-hidden="true" />
       <span>{meta.badgeLabel}</span>
@@ -678,7 +784,7 @@ const FeaturedBadge = ({
   const style = FEATURED_STYLES[rank]
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium tracking-wide backdrop-blur-sm ${style.badgeClass} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium tracking-wide backdrop-blur-sm ${style.badgeClass} ${className}`}
     >
       <span className="inline-flex items-center gap-0.5" aria-hidden="true">
         {Array.from({ length: style.stars }).map((_, idx) => (
@@ -690,38 +796,121 @@ const FeaturedBadge = ({
   )
 }
 
+/** Thumbnail with a generated SVG-style fallback if the image fails to load. */
+const ProjectThumb = ({
+  project,
+  className,
+  width,
+  height,
+  priority = false,
+}: {
+  project: Project
+  className: string
+  width: number
+  height: number
+  priority?: boolean
+}) => {
+  const [failed, setFailed] = useState(false)
+  if (failed) {
+    return (
+      <div
+        role="img"
+        aria-label={`${project.title} preview unavailable`}
+        className={`${className} flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#011627] to-[#010C15] border-b border-line`}
+      >
+        <ImageOff className="size-8 text-[#6f8aa5]" aria-hidden="true" />
+        <span className={`text-xs ${SOFT_TEXT}`}>{`// preview unavailable`}</span>
+      </div>
+    )
+  }
+  return (
+    <Image
+      src={project.image}
+      width={width}
+      height={height}
+      className={className}
+      alt={`${project.title} screenshot`}
+      priority={priority}
+      unoptimized={project.image.endsWith('.svg')}
+      onError={() => setFailed(true)}
+    />
+  )
+}
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
 const RightSection = (
-  { filteredProjects }: {
+  { filteredProjects, totalProjects, hasActiveFilters, onResetFilters }: {
     filteredProjects: Project[]
+    totalProjects: number
+    hasActiveFilters: boolean
+    onResetFilters: () => void
   }
 ) => {
   const isNotEmpty = filteredProjects.length > 0;
   const [modalProject, setModalProject] = useState<Project | null>(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const triggerRef = useRef<HTMLElement | null>(null)
+
+  const openModal = (project: Project, trigger: HTMLElement) => {
+    triggerRef.current = trigger
+    setModalProject(project)
+  }
 
   useEffect(() => {
     if (!modalProject) return
+    const trigger = triggerRef.current
+    closeRef.current?.focus()
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setModalProject(null)
+      if (e.key === 'Escape') {
+        setModalProject(null)
+        return
+      }
+      if (e.key !== 'Tab' || !dialogRef.current) return
+      const nodes = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE))
+      if (nodes.length === 0) return
+      const first = nodes[0]
+      const last = nodes[nodes.length - 1]
+      const active = document.activeElement
+      if (e.shiftKey && (active === first || !dialogRef.current.contains(active))) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && (active === last || !dialogRef.current.contains(active))) {
+        e.preventDefault()
+        first.focus()
+      }
     }
     document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', onKeyDown)
     return () => {
       document.body.style.overflow = ''
       window.removeEventListener('keydown', onKeyDown)
+      trigger?.focus()
     }
   }, [modalProject])
 
   return (
-    <div className='flex flex-col flex-1 min-h-full '>
-      {/* <div className='md:flex hidden gap-2 items-center border-b border-line'>
-        <span className='px-4 py-2 border-r border-line'>
-          all;
-        </span>
-      </div> */}
+    <div className='flex flex-col flex-1 min-w-0 min-h-full'>
+      <div className='flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-2 border-b border-line text-sm'>
+        <p role="status" aria-live="polite" className={SOFT_TEXT}>
+          showing <span className='text-secondary-white'>{filteredProjects.length}</span> of {totalProjects} projects
+        </p>
+        {hasActiveFilters && (
+          <button
+            type="button"
+            onClick={onResetFilters}
+            className={`hidden md:inline-flex items-center gap-1.5 rounded-sm px-2 py-1 text-xs text-secondary-white underline underline-offset-2 hover:opacity-80 transition-opacity ${FOCUS_RING}`}
+          >
+            <RotateCcw className='size-3' aria-hidden="true" />
+            reset-filters
+          </button>
+        )}
+      </div>
 
       {isNotEmpty && (
-        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6 auto-rows-fr'
-        >
+        <ul className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 p-4 sm:p-6 auto-rows-fr list-none'>
           {filteredProjects.map((project, i) => {
             const hasDetails =
               Boolean(project.highlights?.length) ||
@@ -729,11 +918,12 @@ const RightSection = (
             const featured = project.featuredRank
               ? FEATURED_STYLES[project.featuredRank]
               : null
+            const highlightCount = project.highlights?.length ?? 0
 
             return (
-              <div
-                key={i}
-                className={`border rounded-md relative flex flex-col w-full h-full overflow-hidden transition-shadow ${featured
+              <li
+                key={project.title}
+                className={`border rounded-md relative flex flex-col w-full h-full overflow-hidden ${featured
                     ? featured.cardClass
                     : 'border-line bg-primary-light'
                   }`}
@@ -744,80 +934,78 @@ const RightSection = (
                     aria-hidden="true"
                   />
                 )}
-                <GithubCorner
-                  url={project.githubUrl}
-                />
-                <div className='absolute top-2.5 left-2.5 z-10 flex flex-wrap items-center gap-1.5 max-w-[calc(100%-84px)] rounded-md border border-[#1e2d3d]/80 bg-[#011627]/80 px-2 py-1.5 backdrop-blur-sm pointer-events-none'>
-                  {project.tech.map((tech, idx) => (
-                    <Image
-                      key={idx}
-                      src={projectTech[tech].imageFilled}
-                      width={20}
-                      height={20}
-                      className='size-5 object-contain'
-                      alt={projectTech[tech].title}
-                      priority={i < 3}
-                    />
-                  ))}
-                </div>
                 <div className='relative'>
-                  <a target='_blank' href={project.urlImagesDrive}>
-                    <Image
-                      src={project.image}
-                      width={200}
+                  <a
+                    target='_blank'
+                    rel='noreferrer'
+                    href={project.urlImagesDrive}
+                    aria-label={`Open ${project.title} preview (opens in new tab)`}
+                    className={`block ${FOCUS_RING}`}
+                  >
+                    <ProjectThumb
+                      project={project}
+                      width={400}
                       height={200}
-                      className='object-cover w-full max-h-[200px] min-h-[200px]'
-                      alt={project.title}
+                      className='object-cover w-full h-[180px] sm:h-[200px]'
                       priority={i < 3}
-                      unoptimized={project.image.endsWith('.svg')}
                     />
                   </a>
+                  <GithubCorner url={project.githubUrl} label={project.title} />
                   {project.featuredRank && (
                     <div className='absolute bottom-2.5 left-2.5 z-10 pointer-events-none'>
                       <FeaturedBadge rank={project.featuredRank} />
                     </div>
                   )}
-                  {project.demoStatus && (
-                    <div className='absolute bottom-2.5 right-2.5 z-10 pointer-events-none'>
-                      <DemoStatusBadge status={project.demoStatus} />
-                    </div>
-                  )}
                 </div>
-                <div className='flex flex-col gap-4 py-6 px-4 flex-1'>
-                  <div className="flex flex-col gap-2 font-medium text-lg">
-                    <div className='flex items-center justify-between gap-2'>
-                      <span className={`line-clamp-1 ${featured ? 'text-secondary-white' : ''}`}>
+                <div className='flex flex-col gap-4 py-5 px-4 sm:px-5 flex-1'>
+                  <div className="flex flex-col gap-3">
+                    <div className='flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5'>
+                      <h2 className='text-lg font-medium text-secondary-white'>
                         {project.title}
-                      </span>
+                      </h2>
                       <CategoryBadge category={project.category} />
                     </div>
+                    <ul aria-label="Tech stack" className='flex flex-wrap items-center gap-2 list-none'>
+                      {project.tech.map((tech) => (
+                        <li key={tech} title={projectTech[tech].title}>
+                          <Image
+                            src={assetSrc(projectTech[tech].imageFilled)}
+                            width={20}
+                            height={20}
+                            className='size-5 object-contain'
+                            alt={projectTech[tech].title}
+                          />
+                        </li>
+                      ))}
+                    </ul>
                     <div className='min-h-[5.25rem]'>
-                      <p className='font-thin text-base leading-relaxed line-clamp-3'>
+                      <p className={`font-light text-base leading-relaxed line-clamp-3 ${SOFT_TEXT}`}>
                         {project.description}
                       </p>
                       {hasDetails && (
                         <button
                           type="button"
-                          onClick={() => setModalProject(project)}
-                          className='mt-1 text-sm text-secondary-white underline underline-offset-2 hover:opacity-80 transition-opacity'
+                          onClick={(e) => openModal(project, e.currentTarget)}
+                          aria-label={`Show details for ${project.title}`}
+                          aria-haspopup="dialog"
+                          className={`mt-1.5 rounded-sm text-sm text-secondary-white underline underline-offset-2 hover:opacity-80 transition-opacity ${FOCUS_RING}`}
                         >
-                          show more
+                          {highlightCount > 0 ? `show more · ${highlightCount} highlights` : 'show more'}
                         </button>
                       )}
                     </div>
                   </div>
-                  <div className={`mt-auto flex items-center gap-2 ${project.demoStatus ? 'justify-between' : 'justify-end'}`}>
+                  <div className={`mt-auto flex flex-wrap items-center gap-2 ${project.demoStatus ? 'justify-between' : 'justify-end'}`}>
                     {project.demoStatus ? (
                       <>
-                        <span className={`text-xs ${project.demoStatus === 'offline' ? 'text-accent-pink/90' : 'text-secondary'}`}>
-                          {DEMO_STATUS_META[project.demoStatus].footerNote}
-                        </span>
+                        <DemoStatusBadge status={project.demoStatus} />
                         <div className='flex items-center gap-2'>
                           {project.urlImagesDrive && project.urlImagesDrive !== project.url && (
                             <a
                               target='_blank'
                               rel='noreferrer'
                               href={project.urlImagesDrive}
+                              aria-label={`${project.title} preview on Google Drive (opens in new tab)`}
                               className='button text-xs py-1.5 px-3'
                             >
                               drive
@@ -828,6 +1016,7 @@ const RightSection = (
                               target='_blank'
                               rel='noreferrer'
                               href={project.githubUrl}
+                              aria-label={`${project.title} source on GitHub (opens in new tab)`}
                               className='button text-xs py-1.5 px-3'
                             >
                               github
@@ -837,30 +1026,35 @@ const RightSection = (
                       </>
                     ) : (
                       <a target='_blank' rel='noreferrer' href={project.url}
+                        aria-label={`View ${project.title} live (opens in new tab)`}
                         className='button block'
                       >
                         view-project
                       </a>
                     )}
                   </div>
-
                 </div>
-
-
-              </div>
+              </li>
             )
           })}
-        </div>
-
+        </ul>
       )}
 
       {!isNotEmpty && (
-        <div className='flex flex-col items-center justify-center flex-1 '
-
-        >
-          <span className='text-secondary'>
-            No projects found
-          </span>
+        <div className='flex flex-col items-center justify-center text-center gap-3 flex-1 px-6 py-16'>
+          <SearchX className='size-10 text-[#6f8aa5]' aria-hidden="true" />
+          <p className='text-secondary-white text-lg'>No projects match these filters</p>
+          <p className={`text-sm max-w-xs ${SOFT_TEXT}`}>
+            Try a different tech stack or project type, or reset the filters to see all {totalProjects} projects.
+          </p>
+          <button
+            type="button"
+            onClick={onResetFilters}
+            className={`button flex items-center gap-2 mt-1 ${FOCUS_RING}`}
+          >
+            <RotateCcw className='size-4' aria-hidden="true" />
+            reset-filters
+          </button>
         </div>
       )}
 
@@ -874,30 +1068,33 @@ const RightSection = (
           <button
             type="button"
             aria-label="Close description"
+            tabIndex={-1}
             className='absolute inset-0 bg-black/60'
             onClick={() => setModalProject(null)}
           />
-          <div className='relative z-10 w-full max-w-2xl max-h-[85vh] flex flex-col border border-line bg-primary-light rounded-md shadow-xl overflow-hidden'>
+          <div
+            ref={dialogRef}
+            className='relative z-10 w-full max-w-2xl max-h-[85vh] flex flex-col border border-line bg-primary-light rounded-md shadow-xl overflow-hidden'
+          >
             <div className='relative shrink-0'>
-              <Image
-                src={modalProject.image}
+              <ProjectThumb
+                project={modalProject}
                 width={800}
                 height={400}
-                className='object-cover w-full h-[200px]'
-                alt={modalProject.title}
-                unoptimized={modalProject.image.endsWith('.svg')}
+                className='object-cover w-full h-[160px] sm:h-[200px]'
               />
               <button
+                ref={closeRef}
                 type="button"
                 onClick={() => setModalProject(null)}
-                className='absolute top-3 right-3 size-8 rounded-sm bg-primary-dark/80 border border-line text-secondary hover:text-secondary-white transition-colors leading-none'
+                className={`absolute top-3 right-3 size-8 flex items-center justify-center rounded-sm bg-primary-dark/90 border border-line text-[#8ba6c1] hover:text-secondary-white transition-colors ${FOCUS_RING}`}
                 aria-label="Close"
               >
-                ×
+                <X className='size-4' aria-hidden="true" />
               </button>
             </div>
 
-            <div className='p-6 flex flex-col gap-4 overflow-y-auto min-h-0 bg-primary-light'>
+            <div className='p-4 sm:p-6 flex flex-col gap-4 overflow-y-auto min-h-0 bg-primary-light'>
               <div className='flex flex-col gap-3'>
                 <div className='flex flex-wrap items-center gap-3'>
                   <h2 id="project-desc-title" className='text-secondary-white font-medium text-xl'>
@@ -911,32 +1108,33 @@ const RightSection = (
                     <DemoStatusBadge status={modalProject.demoStatus} />
                   )}
                 </div>
-                <div className='flex flex-wrap gap-2'>
+                <ul className='flex flex-wrap gap-2 list-none' aria-label="Tech stack">
                   {modalProject.tech.map((tech) => (
-                    <div
+                    <li
                       key={tech}
                       className='flex items-center gap-2 border border-line rounded-sm px-2 py-1'
                     >
                       <Image
-                        src={projectTech[tech].imageFilled}
+                        src={assetSrc(projectTech[tech].imageFilled)}
                         width={20}
                         height={20}
-                        alt={projectTech[tech].title}
+                        alt=""
+                        aria-hidden="true"
                       />
-                      <span className='text-sm text-secondary'>{projectTech[tech].title}</span>
-                    </div>
+                      <span className={`text-sm ${SOFT_TEXT}`}>{projectTech[tech].title}</span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
 
-              <p className='font-thin text-base leading-relaxed text-secondary'>
+              <p className={`font-light text-base leading-relaxed ${SOFT_TEXT}`}>
                 {modalProject.description}
               </p>
 
               {modalProject.highlights && modalProject.highlights.length > 0 && (
-                <ul className='space-y-2 text-secondary text-sm leading-relaxed list-disc pl-5'>
+                <ul className={`space-y-2 text-sm leading-relaxed list-disc pl-5 ${SOFT_TEXT}`}>
                   {modalProject.highlights.map((item) => (
-                    <li key={item} className='font-thin marker:text-secondary-white/50'>
+                    <li key={item} className='font-light marker:text-secondary-white/50'>
                       {item}
                     </li>
                   ))}
@@ -955,7 +1153,7 @@ const RightSection = (
                     target='_blank'
                     rel='noreferrer'
                     href={modalProject.githubUrl}
-                    className={modalProject.demoStatus ? 'button block' : 'text-sm text-secondary underline underline-offset-2 hover:text-secondary-white transition-colors'}
+                    className={modalProject.demoStatus ? 'button block' : `rounded-sm text-sm text-[#8ba6c1] underline underline-offset-2 hover:text-secondary-white transition-colors ${FOCUS_RING}`}
                   >
                     github
                   </a>
@@ -989,10 +1187,7 @@ const RightSection = (
         </div>
       )}
     </div>
-
   )
 }
-
-
 
 export default Projects

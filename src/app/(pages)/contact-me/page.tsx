@@ -3,7 +3,8 @@ import { Metadata } from 'next'
 import React from 'react'
 export const metadata: Metadata = {
   title: 'Contact Me',
-  description: 'Contact Me Page'
+  description:
+    'Get in touch with Muhammad Ridho for software engineering roles, freelance collaborations, or technical inquiries.',
 }
 
 const ContactPage = () => {

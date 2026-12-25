@@ -2,29 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 @layer base {
+  html {
+    color-scheme: dark;
+  }
+
   :root {
+    /* IDE palette as RGB channels, so Tailwind opacity modifiers (bg-line/50) work.
+       Change colors here; the plain tokens below and tailwind.config.ts read from these. */
+    --primary-dark-rgb: 1 22 39;
+    --primary-light-rgb: 1 18 33;
+    --secondary-default-rgb: 139 166 193;
+    --secondary-green-rgb: 60 144 147;
+    --secondary-blue-rgb: 77 91 206;
+    --secondary-white-rgb: 255 255 255;
+    --accent-orange-rgb: 254 165 95;
+    --accent-green-rgb: 67 217 173;
+    --accent-pink-rgb: 233 146 135;
+    --accent-purple-rgb: 201 139 223;
+    --accent-secondary-purple-rgb: 85 101 232;
+    --accent-code-rgb: 233 146 135;
+    --line-rgb: 30 45 61;
+    --gradient-blue-rgb: 124 138 240;
+    --gradient-green-rgb: 67 217 173;
+
     --primary-default: #01b8be;
-    --primary-dark: #011627;
-    --primary-light: #011221;
-    --secondary-default: #607b96;
-    --secondary-green: #3c9093;
-    --secondary-blue: #4d5bce;
-    --secondary-white: #ffffff;
-    --accent-orange: #fea55f;
+    --primary-dark: rgb(var(--primary-dark-rgb));
+    --primary-light: rgb(var(--primary-light-rgb));
+    --secondary-default: rgb(var(--secondary-default-rgb));
+    --secondary-green: rgb(var(--secondary-green-rgb));
+    --secondary-blue: rgb(var(--secondary-blue-rgb));
+    --secondary-white: rgb(var(--secondary-white-rgb));
+    --accent-orange: rgb(var(--accent-orange-rgb));
     --hovered-accent-orange: rgb(255, 178, 119);
-    --accent-green: #43d9ad;
-    --accent-pink: #e99287;
-    --accent-purple: #c98bdf;
-    --accent-secondary-purple: #5565e8;
-    --accent-code: rgb(233 146 135);
-    --line: #1e2d3d;
-    --gradient-blue: #4d5bce;
-    --gradient-green: #43d9ad;
+    --accent-green: rgb(var(--accent-green-rgb));
+    --accent-pink: rgb(var(--accent-pink-rgb));
+    --accent-purple: rgb(var(--accent-purple-rgb));
+    --accent-secondary-purple: rgb(var(--accent-secondary-purple-rgb));
+    --accent-code: rgb(var(--accent-code-rgb));
+    --line: rgb(var(--line-rgb));
+    --gradient-blue: rgb(var(--gradient-blue-rgb));
+    --gradient-green: rgb(var(--gradient-green-rgb));
     --background: 0 0% 100%;
     --foreground: 240 10% 3.9%;
     --card: 0 0% 100%;
@@ -84,7 +102,14 @@ body {
     @apply border-border font-fira-code;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-[#010C15] text-secondary-white;
+    font-family: var(--font-fira-code), monospace;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--secondary-default-rgb) / 0.6) var(--line);
+  }
+  ::selection {
+    background-color: rgba(67, 217, 173, 0.25);
+    color: var(--secondary-white);
   }
   ::-webkit-scrollbar {
     width: 12px;
@@ -95,17 +120,12 @@ body {
   }
 
   ::-webkit-scrollbar-thumb {
-    background-color: var(--secondary-default);
+    background-color: rgb(var(--secondary-default-rgb) / 0.6);
     border-radius: 10px;
     border: 2px solid var(--line);
   }
   .button {
-    @apply bg-[#1C2B3A] block text-secondary-white rounded-sm text-center py-2 px-4 hover:bg-[#263B50] transition-colors duration-300 w-fit;
-  }
-
-  body {
-    scrollbar-width: thin;
-    scrollbar-color: var(--secondary-default) var(--line);
+    @apply bg-[#1C2B3A] block text-secondary-white rounded-sm text-center py-2 px-4 hover:bg-[#263B50] transition-colors duration-300 w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange;
   }
 }
 
@@ -194,20 +214,23 @@ body {
   border-radius: 10px;
   border: 1px solid black;
   background-color: var(--accent-orange);
-  color: black;
+  color: #010c15;
+  font-weight: 500;
   cursor: pointer;
   position: absolute;
-  bottom: 20%;
-  left: 13%;
+  bottom: 16%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
 }
 
 #start-button:hover {
   background-color: var(--hovered-accent-orange);
 }
-#console-button {
-  @apply flex items-center justify-center bg-black border-line border-2;
+.console-button {
+  @apply flex items-center justify-center bg-black border-line border-2 w-12 h-7 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange;
 }
-#console-button:hover {
+.console-button:hover {
   background-color: #010c15d8;
   box-shadow: var(--accent-green) 0 0 10px;
 }
@@ -219,10 +242,20 @@ body {
 #game-over,
 #congrats {
   position: absolute;
-  bottom: 12%;
+  bottom: 14%;
+  left: 0;
   color: var(--accent-green);
-  background-color: #011627;
+  background-color: rgba(1, 22, 39, 0.92);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   text-align: center;
+}
+
+#skip-btn {
+  padding-inline: 12px;
+  padding-block: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 0.375rem;
 }
 
 @media (min-width: 1024px) and (max-width: 1536px) {
@@ -241,44 +274,22 @@ body {
     padding-inline: 12px;
     padding-block: 6px;
     border-radius: 8px;
-    bottom: 20%;
-    left: 17%;
   }
 
   #console-menu {
     height: 320px;
   }
 
-  #console-button {
+  .console-button {
     width: 40px;
     height: 25px;
     border-radius: 6px;
   }
 
-  .food {
-    width: 6px;
-    height: 6px;
-  }
-
   #game-over,
   #congrats {
-    position: absolute;
     bottom: 50%;
     transform: translateY(50%);
-    color: var(--accent-green);
-    width: 192px;
-  }
-
-  #corner {
-    width: 20px;
-    height: 20px;
-  }
-
-  #skip-btn {
-    padding-inline: 12px;
-    padding-block: 6px;
-    border: 2px solid white;
-    border-radius: 0.5rem;
   }
 }
 
@@ -300,50 +311,22 @@ body {
     padding-inline: 12px;
     padding-block: 6px;
     border-radius: 8px;
-    bottom: 20%;
-    left: 20%;
   }
 
   #console-menu {
     height: 320px;
   }
 
-  #console-button {
+  .console-button {
     width: 40px;
     height: 25px;
     border-radius: 6px;
   }
 
-  .food {
-    width: 6px;
-    height: 6px;
-  }
-
   #game-over,
   #congrats {
-    position: absolute;
     bottom: 50%;
     transform: translateY(50%);
-    color: var(--accent-green);
-    width: 192px;
-  }
-
-  #corner {
-    width: 20px;
-    height: 20px;
-  }
-
-  #skip-btn {
-    padding-inline: 12px;
-    padding-block: 6px;
-    border: 2px solid white;
-    border-radius: 0.5rem;
-  }
-}
-
-@media (max-width: 760px) {
-  #start-button {
-    left: 25%;
   }
 }
 
@@ -361,8 +344,6 @@ body {
   #start-button {
     padding-inline: 10px;
     padding-block: 5px;
-    bottom: 20%;
-    left: 20%;
   }
 }
 
@@ -393,11 +374,5 @@ body {
   40%,
   80% {
     transform: rotate(10deg);
-  }
-}
-
-@media (max-width: 500px) {
-  .github-corner {
-    display: none;
   }
 }
